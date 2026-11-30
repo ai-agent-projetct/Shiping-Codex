@@ -1,0 +1,15 @@
+data/
+node_modules/
+.env
+*.log
+
+.env.*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.xlsx
+*.xls
+*.pem
+*.key
+__pycache__/

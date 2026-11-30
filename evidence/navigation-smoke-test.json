@@ -1,0 +1,1609 @@
+{
+  "scope": "Chrome navigation and initial render of each distinct local destination. Live integrations and source business rules are outside this navigation check.",
+  "testedOn": "2026-11-26",
+  "browser": "Chrome",
+  "destinations": [
+    {
+      "module": "discuss",
+      "model": "discuss",
+      "title": "Discuss",
+      "coverage": "inbox-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "booking",
+      "model": "bookings",
+      "title": "Pre Booking",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "booking",
+      "model": "booking_reporting",
+      "title": "CRO Reports",
+      "coverage": "report-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "export_jobs",
+      "title": "Export Job",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "import_jobs",
+      "title": "Import Job",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "consolidations",
+      "title": "Consolidation",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "manifest",
+      "title": "Manifest",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "edi",
+      "title": "Import EDI",
+      "coverage": "wizard-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "charge_assignment",
+      "title": "Charge Assignment",
+      "coverage": "wizard-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "container_movements",
+      "title": "Container Activity",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "operation_freight_manifest_report",
+      "title": "Freight Manifest Report",
+      "coverage": "report-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "operation_operation_report",
+      "title": "Operation Report",
+      "coverage": "report-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "operation_principal_soa_report",
+      "title": "Principal SOA Report",
+      "coverage": "report-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "operation_container_maintainance_report",
+      "title": "Container Maintainance Report",
+      "coverage": "report-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "container_lines",
+      "title": "Container lines",
+      "coverage": "list-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "job_stages",
+      "title": "Job Stages",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "operations",
+      "model": "shipment_status",
+      "title": "Shipment Status",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "maintenance",
+      "model": "maintenance",
+      "title": "Maintenance Requests",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "maintenance",
+      "model": "maintenance_team",
+      "title": "Maintenance Team",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "maintenance",
+      "model": "work_centers",
+      "title": "Work Centers",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "maintenance",
+      "model": "request_type",
+      "title": "Maintenance Request Type",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "maintenance",
+      "model": "check_list",
+      "title": "Maintenance Request Checklist",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "calendar",
+      "model": "meetings",
+      "title": "Meetings",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "repair",
+      "model": "repairs",
+      "title": "Repairs",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "repair",
+      "model": "repair_jobs",
+      "title": "Repair Job",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "repair",
+      "model": "repair_activity",
+      "title": "Repair Activity",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "schedules",
+      "model": "schedules",
+      "title": "Sailing Schedules",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "contacts",
+      "model": "contacts",
+      "title": "Contacts",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "contacts",
+      "model": "principals",
+      "title": "Principal",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "contacts",
+      "model": "contact_configuration",
+      "title": "Configuration",
+      "coverage": "directory-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "contacts",
+      "model": "contact_tags",
+      "title": "Contact Tags",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "contacts",
+      "model": "contact_titles",
+      "title": "Contact Titles",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "contacts",
+      "model": "contact_industries",
+      "title": "Industries",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "contacts",
+      "model": "countries",
+      "title": "Countries",
+      "coverage": "list-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "contacts",
+      "model": "fed_states",
+      "title": "Fed. States",
+      "coverage": "list-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "contacts",
+      "model": "country_group",
+      "title": "Country Group",
+      "coverage": "list-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "contacts",
+      "model": "banks",
+      "title": "Banks",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "contacts",
+      "model": "bank_accounts",
+      "title": "Bank Accounts",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "accounting_dashboard",
+      "title": "Accounting Dashboard",
+      "coverage": "dashboard-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "invoices",
+      "title": "Invoices",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "credit_notes",
+      "title": "Credit Notes",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "receipts",
+      "title": "Receipts",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "payments",
+      "title": "Payments",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "products",
+      "title": "Products",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "bills",
+      "title": "Bills",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "refunds",
+      "title": "Refunds",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "vendor_receipts",
+      "title": "Receipts",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "vendor_payments",
+      "title": "Payments",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "vendors",
+      "title": "Vendors",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "journal_entries",
+      "title": "Journal Entries",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "sales",
+      "title": "Sales",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "purchases",
+      "title": "Purchases",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "bank_and_cash",
+      "title": "Bank and Cash",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "miscellaneous",
+      "title": "Miscellaneous",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "general_ledger",
+      "title": "General Ledger",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "partner_ledger",
+      "title": "Partner Ledger",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "deferred_expenses",
+      "title": "Deferred Expenses",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "deferred_revenue",
+      "title": "Deferred Revenue",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "assets",
+      "title": "Assets",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "automatic_transfer",
+      "title": "Automatic Transfer",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "security_deposit",
+      "title": "Security Deposit",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "pdc_payments",
+      "title": "PDC Payments",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "principal_soa_summary",
+      "title": "Principal SOA Summary",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "reconciliation",
+      "title": "Reconciliation",
+      "coverage": "local-workflow",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "lock_dates",
+      "title": "Lock Dates",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "import_statement",
+      "title": "Import Statement",
+      "coverage": "wizard-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_invoice_analysis",
+      "title": "Invoices Analysis",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_product_margins",
+      "title": "Product Margins",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_accounting_principal_soa_report",
+      "title": "Accounting: Principal SOA Report",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_balance_sheet",
+      "title": "Balance Sheet",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_profit_loss",
+      "title": "Profit & Loss",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_customer_due_report",
+      "title": "Customer Due Report",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_invoices_list_vessel_voyage_wise",
+      "title": "Invoices List: Vessel/Voyage wise",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_bank_ledger_report_detailed",
+      "title": "Bank Ledger Report: Detailed",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_accounting_tax_report",
+      "title": "Accounting: Tax Report",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_tax_report",
+      "title": "Tax Report",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_general_ledger",
+      "title": "General Ledger",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_customer_statement_of_account",
+      "title": "Customer Statement Of Account",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_trial_balance",
+      "title": "Trial Balance",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_partner_ledger",
+      "title": "Partner Ledger",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_balance_confirmation_report",
+      "title": "Balance Confirmation Report",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_aged_payable",
+      "title": "Aged Payable",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "report_aged_receivable",
+      "title": "Aged Receivable",
+      "coverage": "local-report",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "settings",
+      "title": "Settings",
+      "coverage": "partially-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "payment_terms",
+      "title": "Payment Terms",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "incoterms",
+      "title": "Incoterms",
+      "coverage": "list-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "invoice_terms_condition",
+      "title": "Invoice Terms & Condition",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "add_a_bank_account",
+      "title": "Add a Bank Account",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "reconciliation_models",
+      "title": "Reconciliation Models",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "cheque_book_master",
+      "title": "Cheque Book Master",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "chart_of_accounts",
+      "title": "Chart of Accounts",
+      "coverage": "export-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "taxes",
+      "title": "Taxes",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "journals",
+      "title": "Journals",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "currencies",
+      "title": "Currencies",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "fiscal_positions",
+      "title": "Fiscal Positions",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "journal_groups",
+      "title": "Journal Groups",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "account_group",
+      "title": "Account Groups",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "fiscal_years",
+      "title": "Fiscal Years",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "statement_sheet_mappings",
+      "title": "Statement Sheet Mappings",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "chart_of_account_sequence",
+      "title": "Chart Of Account Sequence",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "opening_balance_of_chart_of_account",
+      "title": "Opening Balance of Chart of Account",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "payment_acquirers",
+      "title": "Payment Acquirers",
+      "coverage": "local-integration",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "product_categories",
+      "title": "Product Categories",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "cash_roundings",
+      "title": "Cash Roundings",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "deferred_revenue_models",
+      "title": "Deferred Revenue Models",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "deferred_expense_models",
+      "title": "Deferred Expense Models",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "asset_models",
+      "title": "Asset Models",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "analytic_items",
+      "title": "Analytic Items",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "analytic_accounts",
+      "title": "Analytic Accounts",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "analytic_account_groups",
+      "title": "Analytic Account Groups",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "analytic_tags",
+      "title": "Analytic Tags",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "analytic_defaults_rules",
+      "title": "Analytic Defaults Rules",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "accounting",
+      "model": "account_finance_reports",
+      "title": "Finance Reports",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "carriers",
+      "title": "Carriers",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "carrier_agent",
+      "title": "Carrier Agent",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "hs_codes",
+      "title": "HS Codes",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "un_locode_locations",
+      "title": "UN/LOCODE Locations",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "commodity",
+      "title": "Commodity",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "custom_locations",
+      "title": "Custom Locations",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "outgoing_mail_servers",
+      "title": "Outgoing Mail Servers",
+      "coverage": "local-integration",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "incoming_mail_servers",
+      "title": "Incoming Mail Servers",
+      "coverage": "local-integration",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "email_templates",
+      "title": "Email Templates",
+      "coverage": "local-integration",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "charge_master",
+      "title": "Charge Master",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "container_activity",
+      "title": "Container Activity",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "languages",
+      "title": "Languages",
+      "coverage": "list-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "container_category",
+      "title": "Container Category",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "container_type",
+      "title": "Container Type",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "party_type",
+      "title": "Party Type",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "status_change_reasons",
+      "title": "Quotation Status Change Reasons",
+      "coverage": "inline-list-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "serial_number",
+      "title": "Serial Number",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "ports",
+      "title": "Port",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "location_type",
+      "title": "Location Type",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "warehouse_depot",
+      "title": "Warehouse/Depot",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "terminals",
+      "title": "Terminals",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "cities",
+      "title": "Cities",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "shipment_change_reason",
+      "title": "Shipment Change Reason",
+      "coverage": "inline-list-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "vessel",
+      "title": "Vessel",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "vessel_category",
+      "title": "Vessel Category",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "container_registry",
+      "title": "Container Registry",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "container_status",
+      "title": "Container Status",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "companies",
+      "title": "Companies",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "departments",
+      "title": "Departments",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "users",
+      "title": "Users",
+      "coverage": "local-administration",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "groups",
+      "title": "Groups",
+      "coverage": "local-administration",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "sales_team",
+      "title": "Sales Teams",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "menu_items",
+      "title": "Menu Items",
+      "coverage": "local-administration",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "models",
+      "title": "Models",
+      "coverage": "local-administration",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "charges_tariff",
+      "title": "Charges Tariff",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "freight_product",
+      "title": "Freight Product",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "unit_of_measures",
+      "title": "Units of Measure Categories",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "product_json_specifications",
+      "title": "Product Json Specification",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "json_spec_importer",
+      "title": "JSON Spec Importer",
+      "coverage": "wizard-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "edi_template",
+      "title": "Edi Template",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "edi_mapping_type",
+      "title": "Edi Data Map Type",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "container_iso_group",
+      "title": "Container ISO Group",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "container_iso_code",
+      "title": "Container ISO Code",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "transport_modes",
+      "title": "Transport Mode",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "shipment_types",
+      "title": "Shipment Type",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "cargo_types",
+      "title": "Cargo Type",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "consolidation_types",
+      "title": "Consolidation Type",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "service_modes",
+      "title": "Service Mode",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "container_service_modes",
+      "title": "Container Service Mode",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "event_types",
+      "title": "Event Type",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "document_types",
+      "title": "Document Type",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "adjustment_ratio_type",
+      "title": "Adjustment Ratio Type",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "measurement_basis",
+      "title": "Measurement Basis",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "charge_type_tags",
+      "title": "Charge Type Tag",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "shipment_job_type",
+      "title": "Job Types",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "freight_shipment_tag",
+      "title": "Freight Shipment Tag",
+      "coverage": "inline-editor-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "haz_class",
+      "title": "HAZ Class",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "haz_sub_class",
+      "title": "HAZ Sub Class",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "package_info",
+      "title": "Package Info",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "document_product",
+      "title": "Document Product",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "mrt_templates",
+      "title": "MRT Report",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "mrt_json_spec",
+      "title": "MRT Json Spec",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "docx_reports",
+      "title": "Docx Report Template",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "administration",
+      "model": "edi_discrepancy_data",
+      "title": "EDI Discrepancy Data",
+      "coverage": "form-observed",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    },
+    {
+      "module": "apps",
+      "model": "apps",
+      "title": "Apps",
+      "coverage": "local-administration",
+      "rendered": true,
+      "placeholder": false,
+      "error": ""
+    }
+  ]
+}

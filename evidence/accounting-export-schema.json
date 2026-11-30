@@ -1,0 +1,2490 @@
+{
+  "files": [
+    {
+      "file": "Account (account.account).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Code"
+            },
+            {
+              "column": "B",
+              "header": "Account Name"
+            },
+            {
+              "column": "C",
+              "header": "Type"
+            },
+            {
+              "column": "D",
+              "header": "Allow Reconciliation"
+            },
+            {
+              "column": "E",
+              "header": "Account Currency"
+            },
+            {
+              "column": "F",
+              "header": "Company"
+            },
+            {
+              "column": "G",
+              "header": "Security Deposit Account"
+            }
+          ],
+          "choices": {
+            "Type": [
+              "Bank and Cash",
+              "Current Assets",
+              "Current Liabilities",
+              "Current Year Earnings",
+              "Depreciation",
+              "Equity",
+              "Expenses",
+              "Fixed Assets",
+              "Income",
+              "Non-current Liabilities",
+              "Other Income",
+              "Payable",
+              "Receivable"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "Account (account.account) (1).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Code"
+            },
+            {
+              "column": "B",
+              "header": "Account Name"
+            },
+            {
+              "column": "C",
+              "header": "Type"
+            },
+            {
+              "column": "D",
+              "header": "Allow Reconciliation"
+            },
+            {
+              "column": "E",
+              "header": "Account Currency"
+            },
+            {
+              "column": "F",
+              "header": "Company"
+            },
+            {
+              "column": "G",
+              "header": "Security Deposit Account"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Account (account.account) (2).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Code"
+            },
+            {
+              "column": "B",
+              "header": "Account Name"
+            },
+            {
+              "column": "C",
+              "header": "Type"
+            },
+            {
+              "column": "D",
+              "header": "Allow Reconciliation"
+            },
+            {
+              "column": "E",
+              "header": "Opening Debit"
+            },
+            {
+              "column": "F",
+              "header": "Opening Credit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Account Automatic Transfer (account.transfer.config).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Name"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Start Date"
+            },
+            {
+              "column": "D",
+              "header": "End Date"
+            },
+            {
+              "column": "E",
+              "header": "Frequency"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Account Automatic Transfer (account.transfer.config) (1).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Name"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Start Date"
+            },
+            {
+              "column": "D",
+              "header": "End Date"
+            },
+            {
+              "column": "E",
+              "header": "Frequency"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Account Cash Rounding (account.cash.rounding).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Name"
+            },
+            {
+              "column": "B",
+              "header": "Rounding Precision"
+            },
+            {
+              "column": "C",
+              "header": "Rounding Method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Account Finance Report (account.finance.report).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Name"
+            },
+            {
+              "column": "B",
+              "header": "Parent Menu"
+            },
+            {
+              "column": "C",
+              "header": "Company"
+            },
+            {
+              "column": "D",
+              "header": "Country"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Account Group (account.group).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Code Prefix Start"
+            },
+            {
+              "column": "B",
+              "header": "Code Prefix End"
+            },
+            {
+              "column": "C",
+              "header": "Name"
+            },
+            {
+              "column": "D",
+              "header": "Company"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Accounting Principal SOA Summary (account.principal.soa.summary).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Ref No#"
+            },
+            {
+              "column": "B",
+              "header": "Date"
+            },
+            {
+              "column": "C",
+              "header": "Based On"
+            },
+            {
+              "column": "D",
+              "header": "Shipment Type"
+            },
+            {
+              "column": "E",
+              "header": "From Date"
+            },
+            {
+              "column": "F",
+              "header": "To Date"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Bank (res.bank).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Name"
+            },
+            {
+              "column": "B",
+              "header": "Swift/BIC Code"
+            },
+            {
+              "column": "C",
+              "header": "Country"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Bank Accounts (res.partner.bank).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Sequence"
+            },
+            {
+              "column": "B",
+              "header": "Account Number"
+            },
+            {
+              "column": "C",
+              "header": "Name"
+            },
+            {
+              "column": "D",
+              "header": "Company"
+            },
+            {
+              "column": "E",
+              "header": "Account Holder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Bank Statement Import Sheet Mapping (account.statement.import.sheet.mapping).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Chart Of Account Sequence (account.type.sequence).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Code"
+            },
+            {
+              "column": "B",
+              "header": "Account Type"
+            },
+            {
+              "column": "C",
+              "header": "Company"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Companies (res.company).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Sequence"
+            },
+            {
+              "column": "B",
+              "header": "Company Name"
+            },
+            {
+              "column": "C",
+              "header": "Partner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Country (res.country) (1).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Country Name"
+            },
+            {
+              "column": "B",
+              "header": "Country Code"
+            },
+            {
+              "column": "C",
+              "header": "Country Code (3-letter)"
+            },
+            {
+              "column": "D",
+              "header": "Country Code (numeric)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Country Group (res.country.group) (1).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Country state (res.country.state) (1).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "State Name"
+            },
+            {
+              "column": "B",
+              "header": "State Code"
+            },
+            {
+              "column": "C",
+              "header": "Country"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Country state (res.country.state) (2).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "State Name"
+            },
+            {
+              "column": "B",
+              "header": "State Code"
+            },
+            {
+              "column": "C",
+              "header": "Country"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Currency (res.currency).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Currency"
+            },
+            {
+              "column": "B",
+              "header": "Symbol"
+            },
+            {
+              "column": "C",
+              "header": "Name"
+            },
+            {
+              "column": "D",
+              "header": "Date"
+            },
+            {
+              "column": "E",
+              "header": "Current Rate"
+            },
+            {
+              "column": "F",
+              "header": "Active"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Fiscal Year (account.fiscal.year).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Name"
+            },
+            {
+              "column": "B",
+              "header": "Start Date"
+            },
+            {
+              "column": "C",
+              "header": "End Date"
+            },
+            {
+              "column": "D",
+              "header": "Company"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Incoterms (account.incoterms).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Code"
+            },
+            {
+              "column": "B",
+              "header": "Name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Industry (res.partner.industry).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Name"
+            },
+            {
+              "column": "B",
+              "header": "Full Name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal (account.journal).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Sequence"
+            },
+            {
+              "column": "B",
+              "header": "Journal Name"
+            },
+            {
+              "column": "C",
+              "header": "Type"
+            },
+            {
+              "column": "D",
+              "header": "Journal Groups"
+            },
+            {
+              "column": "E",
+              "header": "Short Code"
+            },
+            {
+              "column": "F",
+              "header": "Default Account"
+            }
+          ],
+          "choices": {
+            "Type": [
+              "Bank",
+              "Cash",
+              "Miscellaneous",
+              "Purchase",
+              "Sales"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "Journal Entry (account.move).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Invoice Partner Display Name"
+            },
+            {
+              "column": "B",
+              "header": "Service Job"
+            },
+            {
+              "column": "C",
+              "header": "Invoice/Bill Date"
+            },
+            {
+              "column": "D",
+              "header": "Due Date"
+            },
+            {
+              "column": "E",
+              "header": "Activities"
+            },
+            {
+              "column": "F",
+              "header": "Company Currency"
+            },
+            {
+              "column": "G",
+              "header": "Untaxed Amount Signed"
+            },
+            {
+              "column": "H",
+              "header": "Total Signed"
+            },
+            {
+              "column": "I",
+              "header": "Currency"
+            },
+            {
+              "column": "J",
+              "header": "Total in Currency Signed"
+            },
+            {
+              "column": "K",
+              "header": "Source From"
+            },
+            {
+              "column": "L",
+              "header": "Payment Status"
+            },
+            {
+              "column": "M",
+              "header": "Status"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Entry (account.move) (1).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Number"
+            },
+            {
+              "column": "B",
+              "header": "Invoice Partner Display Name"
+            },
+            {
+              "column": "C",
+              "header": "Invoice/Bill Date"
+            },
+            {
+              "column": "D",
+              "header": "Due Date"
+            },
+            {
+              "column": "E",
+              "header": "Activities"
+            },
+            {
+              "column": "F",
+              "header": "Company Currency"
+            },
+            {
+              "column": "G",
+              "header": "Untaxed Amount Signed"
+            },
+            {
+              "column": "H",
+              "header": "Total Signed"
+            },
+            {
+              "column": "I",
+              "header": "Currency"
+            },
+            {
+              "column": "J",
+              "header": "Total in Currency Signed"
+            },
+            {
+              "column": "K",
+              "header": "Payment Status"
+            },
+            {
+              "column": "L",
+              "header": "Status"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Entry (account.move) (2).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Invoice Partner Display Name"
+            },
+            {
+              "column": "B",
+              "header": "Invoice/Bill Date"
+            },
+            {
+              "column": "C",
+              "header": "Due Date"
+            },
+            {
+              "column": "D",
+              "header": "Reference"
+            },
+            {
+              "column": "E",
+              "header": "Activities"
+            },
+            {
+              "column": "F",
+              "header": "Company Currency"
+            },
+            {
+              "column": "G",
+              "header": "Untaxed Amount Signed"
+            },
+            {
+              "column": "H",
+              "header": "Total Signed"
+            },
+            {
+              "column": "I",
+              "header": "Currency"
+            },
+            {
+              "column": "J",
+              "header": "Total in Currency Signed"
+            },
+            {
+              "column": "K",
+              "header": "Status"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Entry (account.move) (3).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Number"
+            },
+            {
+              "column": "B",
+              "header": "Invoice Partner Display Name"
+            },
+            {
+              "column": "C",
+              "header": "Invoice/Bill Date"
+            },
+            {
+              "column": "D",
+              "header": "Due Date"
+            },
+            {
+              "column": "E",
+              "header": "Reference"
+            },
+            {
+              "column": "F",
+              "header": "Activities"
+            },
+            {
+              "column": "G",
+              "header": "Company Currency"
+            },
+            {
+              "column": "H",
+              "header": "Untaxed Amount Signed"
+            },
+            {
+              "column": "I",
+              "header": "Total Signed"
+            },
+            {
+              "column": "J",
+              "header": "Currency"
+            },
+            {
+              "column": "K",
+              "header": "Total in Currency Signed"
+            },
+            {
+              "column": "L",
+              "header": "Status"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Entry (account.move) (4).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Number"
+            },
+            {
+              "column": "C",
+              "header": "Partner"
+            },
+            {
+              "column": "D",
+              "header": "Reference"
+            },
+            {
+              "column": "E",
+              "header": "Journal"
+            },
+            {
+              "column": "F",
+              "header": "Company"
+            },
+            {
+              "column": "G",
+              "header": "Total Signed"
+            },
+            {
+              "column": "H",
+              "header": "Status"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Account"
+            },
+            {
+              "column": "B",
+              "header": "Label"
+            },
+            {
+              "column": "C",
+              "header": "Amount in Currency"
+            },
+            {
+              "column": "D",
+              "header": "Debit"
+            },
+            {
+              "column": "E",
+              "header": "Credit"
+            },
+            {
+              "column": "F",
+              "header": "Matching #"
+            },
+            {
+              "column": "G",
+              "header": "Taxes"
+            },
+            {
+              "column": "H",
+              "header": "Tags"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (1).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Account"
+            },
+            {
+              "column": "B",
+              "header": "Label"
+            },
+            {
+              "column": "C",
+              "header": "Amount in Currency"
+            },
+            {
+              "column": "D",
+              "header": "Debit"
+            },
+            {
+              "column": "E",
+              "header": "Credit"
+            },
+            {
+              "column": "F",
+              "header": "Matching #"
+            },
+            {
+              "column": "G",
+              "header": "Taxes"
+            },
+            {
+              "column": "H",
+              "header": "Tags"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (10).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (11).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (12).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (13).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (14).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (15).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (16).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (17).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (18).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (19).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (2).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Account"
+            },
+            {
+              "column": "B",
+              "header": "Label"
+            },
+            {
+              "column": "C",
+              "header": "Amount in Currency"
+            },
+            {
+              "column": "D",
+              "header": "Debit"
+            },
+            {
+              "column": "E",
+              "header": "Credit"
+            },
+            {
+              "column": "F",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (3).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Account"
+            },
+            {
+              "column": "B",
+              "header": "Label"
+            },
+            {
+              "column": "C",
+              "header": "Amount in Currency"
+            },
+            {
+              "column": "D",
+              "header": "Debit"
+            },
+            {
+              "column": "E",
+              "header": "Credit"
+            },
+            {
+              "column": "F",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (4).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "C",
+              "header": "Account"
+            },
+            {
+              "column": "D",
+              "header": "Label"
+            },
+            {
+              "column": "E",
+              "header": "Due Date"
+            },
+            {
+              "column": "F",
+              "header": "Amount in Currency"
+            },
+            {
+              "column": "G",
+              "header": "Debit"
+            },
+            {
+              "column": "H",
+              "header": "Credit"
+            },
+            {
+              "column": "I",
+              "header": "Balance"
+            },
+            {
+              "column": "J",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (5).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "C",
+              "header": "Account"
+            },
+            {
+              "column": "D",
+              "header": "Label"
+            },
+            {
+              "column": "E",
+              "header": "Due Date"
+            },
+            {
+              "column": "F",
+              "header": "Amount in Currency"
+            },
+            {
+              "column": "G",
+              "header": "Debit"
+            },
+            {
+              "column": "H",
+              "header": "Credit"
+            },
+            {
+              "column": "I",
+              "header": "Balance"
+            },
+            {
+              "column": "J",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (6).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (7).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (8).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Journal Item (account.move.line) (9).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Company"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Journal Entry"
+            },
+            {
+              "column": "E",
+              "header": "Account"
+            },
+            {
+              "column": "F",
+              "header": "Partner"
+            },
+            {
+              "column": "G",
+              "header": "Reference"
+            },
+            {
+              "column": "H",
+              "header": "Label"
+            },
+            {
+              "column": "I",
+              "header": "Analytic Account"
+            },
+            {
+              "column": "J",
+              "header": "Taxes"
+            },
+            {
+              "column": "K",
+              "header": "Debit"
+            },
+            {
+              "column": "L",
+              "header": "Credit"
+            },
+            {
+              "column": "M",
+              "header": "Matching #"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PDC Payment (pdc.payment).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Payment Date"
+            },
+            {
+              "column": "B",
+              "header": "Invoice"
+            },
+            {
+              "column": "C",
+              "header": "Payment Journal"
+            },
+            {
+              "column": "D",
+              "header": "Partner"
+            },
+            {
+              "column": "E",
+              "header": "Cheque Date"
+            },
+            {
+              "column": "F",
+              "header": "Cheque Number"
+            },
+            {
+              "column": "G",
+              "header": "Payment amount"
+            },
+            {
+              "column": "H",
+              "header": "Status"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Partner Title (res.partner.title).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Title"
+            },
+            {
+              "column": "B",
+              "header": "Abbreviation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Payments (account.payment).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Number"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Payment Method"
+            },
+            {
+              "column": "E",
+              "header": "Customer/Vendor"
+            },
+            {
+              "column": "F",
+              "header": "Cheque/Pay Order number"
+            },
+            {
+              "column": "G",
+              "header": "Cheque Date"
+            },
+            {
+              "column": "H",
+              "header": "Invoice/Bill Number"
+            },
+            {
+              "column": "I",
+              "header": "Amount Company Currency Signed"
+            },
+            {
+              "column": "J",
+              "header": "Status"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Payments (account.payment) (1).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Date"
+            },
+            {
+              "column": "B",
+              "header": "Number"
+            },
+            {
+              "column": "C",
+              "header": "Journal"
+            },
+            {
+              "column": "D",
+              "header": "Payment Method"
+            },
+            {
+              "column": "E",
+              "header": "Customer/Vendor"
+            },
+            {
+              "column": "F",
+              "header": "Cheque/Pay Order number"
+            },
+            {
+              "column": "G",
+              "header": "Cheque Date"
+            },
+            {
+              "column": "H",
+              "header": "Invoice/Bill Number"
+            },
+            {
+              "column": "I",
+              "header": "Amount Company Currency Signed"
+            },
+            {
+              "column": "J",
+              "header": "Status"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Preset to create journal entries during a invoices and payments matching (account.reconcile.model).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Sequence"
+            },
+            {
+              "column": "B",
+              "header": "Name"
+            },
+            {
+              "column": "C",
+              "header": "Type"
+            },
+            {
+              "column": "D",
+              "header": "Auto-validate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Product Category (product.category).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Display Name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Product Template (product.template).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Internal Reference"
+            },
+            {
+              "column": "B",
+              "header": "Name"
+            },
+            {
+              "column": "C",
+              "header": "Sales Price"
+            },
+            {
+              "column": "D",
+              "header": "Customer Taxes"
+            },
+            {
+              "column": "E",
+              "header": "Vendor Taxes"
+            },
+            {
+              "column": "F",
+              "header": "Activity Exception Decoration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Product Template (product.template) (1).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Internal Reference"
+            },
+            {
+              "column": "B",
+              "header": "Name"
+            },
+            {
+              "column": "C",
+              "header": "Sales Price"
+            },
+            {
+              "column": "D",
+              "header": "Customer Taxes"
+            },
+            {
+              "column": "E",
+              "header": "Vendor Taxes"
+            },
+            {
+              "column": "F",
+              "header": "Activity Exception Decoration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ResPartner (res.partner).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Display Name"
+            },
+            {
+              "column": "B",
+              "header": "Phone"
+            },
+            {
+              "column": "C",
+              "header": "Email"
+            },
+            {
+              "column": "D",
+              "header": "Salesperson"
+            },
+            {
+              "column": "E",
+              "header": "Activities"
+            },
+            {
+              "column": "F",
+              "header": "City"
+            },
+            {
+              "column": "G",
+              "header": "Country"
+            },
+            {
+              "column": "H",
+              "header": "Company"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Sailing Schedule (freight.schedule).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Name"
+            },
+            {
+              "column": "B",
+              "header": "Shipment Type"
+            },
+            {
+              "column": "C",
+              "header": "Vessel"
+            },
+            {
+              "column": "D",
+              "header": "Voyage Number"
+            },
+            {
+              "column": "E",
+              "header": "Carrier"
+            },
+            {
+              "column": "F",
+              "header": "Service Name"
+            },
+            {
+              "column": "G",
+              "header": "SCAC Number"
+            },
+            {
+              "column": "H",
+              "header": "IMO Number"
+            },
+            {
+              "column": "I",
+              "header": "Sailing Date"
+            },
+            {
+              "column": "J",
+              "header": "Origin Port"
+            },
+            {
+              "column": "K",
+              "header": "Destination Port"
+            },
+            {
+              "column": "L",
+              "header": "Last Port of Call"
+            },
+            {
+              "column": "M",
+              "header": "Next Port of Call"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Security Deposit (security.deposit).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Ref No#"
+            },
+            {
+              "column": "B",
+              "header": "Service Job"
+            },
+            {
+              "column": "C",
+              "header": "House BL No"
+            },
+            {
+              "column": "D",
+              "header": "Partner"
+            },
+            {
+              "column": "E",
+              "header": "Journal"
+            },
+            {
+              "column": "F",
+              "header": "Deposit Date"
+            },
+            {
+              "column": "G",
+              "header": "Deposit in Bank Date"
+            },
+            {
+              "column": "H",
+              "header": "Deposit Amount"
+            },
+            {
+              "column": "I",
+              "header": "Refundable Amount"
+            },
+            {
+              "column": "J",
+              "header": "Deposit Type"
+            },
+            {
+              "column": "K",
+              "header": "State"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Tax (account.tax).xlsx",
+      "sheets": [
+        {
+          "sheet": "Sheet1",
+          "columns": [
+            {
+              "column": "A",
+              "header": "Sequence"
+            },
+            {
+              "column": "B",
+              "header": "Tax Name"
+            },
+            {
+              "column": "C",
+              "header": "Tax Type"
+            },
+            {
+              "column": "D",
+              "header": "Tax Scope"
+            },
+            {
+              "column": "E",
+              "header": "Label on Invoices"
+            },
+            {
+              "column": "F",
+              "header": "Company"
+            },
+            {
+              "column": "G",
+              "header": "Active"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

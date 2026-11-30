@@ -1,0 +1,2952 @@
+{
+  "Bills": {
+    "columns": [
+      "Vendor",
+      "Bill Date",
+      "Due Date",
+      "Reference",
+      "Next Activity",
+      "Company Currency",
+      "Tax Excluded",
+      "Total",
+      "Bill Currency",
+      "Total in Currency",
+      "Status"
+    ],
+    "title": "Bills",
+    "actions": [
+      "Confirm"
+    ],
+    "fields": [
+      "Vendor",
+      "Bill Reference",
+      "Payment Reference",
+      "Recipient Bank",
+      "Auto-Complete",
+      "Terminal Bill",
+      "Charges Added From",
+      "Service Job",
+      "Container wise other charges",
+      "Bill Date",
+      "Accounting Date",
+      "Due Date",
+      "Journal",
+      "Label",
+      "HBL Number",
+      "Ex.Rate",
+      "Remarks"
+    ],
+    "required": [
+      "Accounting Date"
+    ],
+    "sections": [],
+    "states": [
+      "Posted",
+      "Draft"
+    ],
+    "tabContent": {
+      "Invoice Lines": {
+        "fields": [
+          "Total"
+        ],
+        "tables": [
+          [
+            "Product",
+            "Label",
+            "Account",
+            "Container Size/Type",
+            "Analytic Account",
+            "Analytic Tags",
+            "Quantity",
+            "UoM",
+            "Price",
+            "Taxes",
+            "Subtotal"
+          ]
+        ]
+      },
+      "Journal Items": {
+        "fields": [],
+        "tables": [
+          [
+            "Account",
+            "Label",
+            "Analytic Tags",
+            "Debit",
+            "Credit",
+            "Tax Grids"
+          ]
+        ]
+      },
+      "Terms & Conditions": {
+        "fields": [
+          "Template",
+          "Terms and conditions"
+        ],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Invoice Lines",
+      "Journal Items",
+      "Other Info",
+      "Terms & Conditions"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=132&action=221"
+  },
+  "Refunds": {
+    "columns": [
+      "Number",
+      "Vendor",
+      "Bill Date",
+      "Due Date",
+      "Reference",
+      "Next Activity",
+      "Company Currency",
+      "Tax Excluded",
+      "Total",
+      "Refund Currency",
+      "Total in Currency",
+      "Status"
+    ],
+    "title": "Refunds",
+    "actions": [
+      "Confirm"
+    ],
+    "fields": [
+      "Vendor Credit Note",
+      "Vendor",
+      "Bill Reference",
+      "Payment Reference",
+      "Recipient Bank",
+      "Bill Date",
+      "Accounting Date",
+      "Due Date",
+      "Journal",
+      "Label",
+      "HBL Number",
+      "Ex.Rate",
+      "Remarks"
+    ],
+    "required": [
+      "Accounting Date"
+    ],
+    "sections": [],
+    "states": [
+      "Posted",
+      "Draft"
+    ],
+    "tabContent": {
+      "Invoice Lines": {
+        "fields": [
+          "Total"
+        ],
+        "tables": [
+          [
+            "Product",
+            "Label",
+            "Account",
+            "Container Size/Type",
+            "Analytic Account",
+            "Analytic Tags",
+            "Quantity",
+            "UoM",
+            "Price",
+            "Taxes",
+            "Subtotal"
+          ]
+        ]
+      },
+      "Journal Items": {
+        "fields": [],
+        "tables": [
+          [
+            "Account",
+            "Label",
+            "Analytic Tags",
+            "Debit",
+            "Credit",
+            "Tax Grids"
+          ]
+        ]
+      },
+      "Terms & Conditions": {
+        "fields": [
+          "Template",
+          "Terms and conditions"
+        ],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Invoice Lines",
+      "Journal Items",
+      "Other Info",
+      "Terms & Conditions"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=133&action=222"
+  },
+  "Credit Notes": {
+    "columns": [
+      "Number",
+      "Customer",
+      "Invoice Date",
+      "Due Date",
+      "Next Activity",
+      "Company Currency",
+      "Tax Excluded",
+      "Total",
+      "Credit Note Currency",
+      "Total in Currency",
+      "Payment Status",
+      "Status"
+    ],
+    "title": "Credit Notes",
+    "actions": [
+      "Confirm",
+      "Preview"
+    ],
+    "fields": [
+      "Customer",
+      "Payment Reference",
+      "Invoice Date",
+      "Due Date",
+      "Journal",
+      "Label",
+      "HBL Number",
+      "Ex.Rate",
+      "Remarks"
+    ],
+    "required": [],
+    "sections": [],
+    "states": [
+      "Posted",
+      "Draft"
+    ],
+    "tabContent": {
+      "Invoice Lines": {
+        "fields": [
+          "Total"
+        ],
+        "tables": [
+          [
+            "Product",
+            "Label",
+            "Account",
+            "Container Size/Type",
+            "Analytic Account",
+            "Analytic Tags",
+            "Quantity",
+            "UoM",
+            "Price",
+            "Taxes",
+            "Subtotal"
+          ]
+        ]
+      },
+      "Journal Items": {
+        "fields": [],
+        "tables": [
+          [
+            "Account",
+            "Label",
+            "Analytic Tags",
+            "Debit",
+            "Credit",
+            "Tax Grids"
+          ]
+        ]
+      },
+      "Terms & Conditions": {
+        "fields": [
+          "Template",
+          "Terms and conditions"
+        ],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Invoice Lines",
+      "Journal Items",
+      "Other Info",
+      "Terms & Conditions"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=126&action=220"
+  },
+  "Receipts": {
+    "columns": [
+      "Number",
+      "Customer",
+      "Invoice Date",
+      "Due Date",
+      "Next Activity",
+      "Company Currency",
+      "Tax Excluded",
+      "Total",
+      "Currency",
+      "Total in Currency",
+      "Payment Status",
+      "Status"
+    ],
+    "title": "Receipts",
+    "actions": [
+      "Confirm"
+    ],
+    "fields": [
+      "Customer",
+      "Reference",
+      "Payment Reference",
+      "Invoice Date",
+      "Due Date",
+      "Journal",
+      "Label",
+      "HBL Number",
+      "Ex.Rate",
+      "Remarks"
+    ],
+    "required": [],
+    "sections": [],
+    "states": [
+      "Posted",
+      "Draft"
+    ],
+    "tabContent": {
+      "Invoice Lines": {
+        "fields": [
+          "Total"
+        ],
+        "tables": [
+          [
+            "Product",
+            "Label",
+            "Account",
+            "Container Size/Type",
+            "Analytic Account",
+            "Analytic Tags",
+            "Quantity",
+            "UoM",
+            "Price",
+            "Taxes",
+            "Subtotal"
+          ]
+        ]
+      },
+      "Journal Items": {
+        "fields": [],
+        "tables": [
+          [
+            "Account",
+            "Label",
+            "Analytic Tags",
+            "Debit",
+            "Credit",
+            "Tax Grids"
+          ]
+        ]
+      },
+      "Terms & Conditions": {
+        "fields": [
+          "Template",
+          "Terms and conditions"
+        ],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Invoice Lines",
+      "Journal Items",
+      "Terms & Conditions"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=127&action=223"
+  },
+  "Payments": {
+    "columns": [
+      "Date",
+      "Number",
+      "Journal",
+      "Payment Method",
+      "Customer",
+      "Cheque/Pay Order number",
+      "Cheque Date",
+      "Invoice Number",
+      "Amount",
+      "Status"
+    ],
+    "title": "Payments",
+    "actions": [
+      "Confirm",
+      "Cancel"
+    ],
+    "fields": [
+      "Internal Transfer",
+      "Payment Type",
+      "Send",
+      "Receive",
+      "Customer",
+      "Amount",
+      "Date",
+      "Memo",
+      "Balance Amount",
+      "Outstanding Balance",
+      "Remarks",
+      "Journal",
+      "Payment Method",
+      "Company Bank Account",
+      "Place of Collection",
+      "Cheque/Pay Order number",
+      "Payer",
+      "Cheque Date"
+    ],
+    "required": [
+      "Payment Type",
+      "Date",
+      "Journal",
+      "Payment Method"
+    ],
+    "sections": [],
+    "states": [
+      "Posted",
+      "Draft"
+    ],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=128&action=196"
+  },
+  "Products": {
+    "columns": [
+      "Internal Reference",
+      "Name",
+      "Sales Price",
+      "Customer Taxes",
+      "Vendor Taxes"
+    ],
+    "title": "Products",
+    "actions": [],
+    "fields": [
+      "Product Name"
+    ],
+    "required": [
+      "Product Type",
+      "Measurement Basis",
+      "Unit of Measure",
+      "Purchase UoM",
+      "Product Category",
+      "Company"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "General Information": {
+        "fields": [
+          "Product Type",
+          "Measurement Basis",
+          "Charge Type",
+          "Parties",
+          "Charge Type Tag",
+          "Unit of Measure",
+          "Purchase UoM",
+          "Sales Price",
+          "Customer Taxes",
+          "Cost",
+          "Product Category",
+          "Internal Reference",
+          "Allow Zero Invoice",
+          "Company"
+        ],
+        "tables": []
+      },
+      "Purchase": {
+        "fields": [
+          "Vendor Taxes"
+        ],
+        "tables": []
+      },
+      "Inventory": {
+        "fields": [
+          "Weight",
+          "Volume"
+        ],
+        "tables": [
+          [
+            "Packaging",
+            "Contained Quantity",
+            "Unit of Measure"
+          ]
+        ]
+      },
+      "Accounting": {
+        "fields": [
+          "Income Account",
+          "Margin Income Account",
+          "Sharing Income Account",
+          "Expense Account",
+          "Margin Expense Account"
+        ],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "General Information",
+      "Purchase",
+      "Inventory",
+      "Accounting"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=129&action=245"
+  },
+  "Payment Terms": {
+    "columns": [
+      "Payment Terms",
+      "Company"
+    ],
+    "title": "Payment Terms",
+    "actions": [],
+    "fields": [
+      "Payment Terms",
+      "Company",
+      "Description on the Invoice"
+    ],
+    "required": [
+      "Payment Terms"
+    ],
+    "sections": [
+      "Terms"
+    ],
+    "states": [],
+    "tabContent": {},
+    "tables": [
+      [
+        "Due Type",
+        "Value",
+        "Number of Days",
+        "Options",
+        "Day of the month"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=161&action=240"
+  },
+  "Banks": {
+    "columns": [
+      "Name",
+      "Swift/BIC Code",
+      "Country"
+    ],
+    "title": "Banks",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Swift/BIC Code",
+      "IBAN Number",
+      "Bank Address",
+      "Phone",
+      "Email"
+    ],
+    "required": [
+      "Name"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=248&action=63"
+  },
+  "Bank Accounts": {
+    "columns": [
+      "Account Number",
+      "Name",
+      "Company",
+      "Account Holder"
+    ],
+    "title": "Bank Accounts",
+    "actions": [],
+    "fields": [
+      "Account Number",
+      "Company",
+      "Account Holder",
+      "Bank",
+      "Currency",
+      "Account Holder Name"
+    ],
+    "required": [
+      "Account Number",
+      "Account Holder"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=249&action=64"
+  },
+  "Cheque Book Master": {
+    "columns": [],
+    "title": "Cheque Book Master",
+    "actions": [
+      "Confirm"
+    ],
+    "fields": [
+      "Document Number",
+      "Document Date",
+      "Journal",
+      "Prefix",
+      "Start Number",
+      "Company",
+      "Bank",
+      "Max Length",
+      "End Number"
+    ],
+    "required": [
+      "Journal",
+      "Start Number",
+      "Max Length",
+      "End Number"
+    ],
+    "sections": [
+      "Cheque Details"
+    ],
+    "states": [
+      "Confirmed",
+      "Draft"
+    ],
+    "tabContent": {},
+    "tables": [
+      [
+        "SR. No.",
+        "Void",
+        "Cheque Number",
+        "Voucher Number",
+        "Journal Entry No.",
+        "Date",
+        "Amount",
+        "Narration"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=378&action=520"
+  },
+  "Taxes": {
+    "columns": [
+      "Tax Name",
+      "Tax Type",
+      "Tax Scope",
+      "Label on Invoices",
+      "Company",
+      "Active"
+    ],
+    "title": "Taxes",
+    "actions": [],
+    "fields": [
+      "Tax Name",
+      "Tax Computation",
+      "Active",
+      "Tax Type",
+      "Tax Scope",
+      "Amount"
+    ],
+    "required": [
+      "Tax Name",
+      "Tax Computation",
+      "Tax Type"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Definition": {
+        "fields": [],
+        "tables": [
+          [
+            "%",
+            "Based On",
+            "Account",
+            "Tax Grids"
+          ],
+          [
+            "%",
+            "Based On",
+            "Account",
+            "Tax Grids"
+          ]
+        ]
+      },
+      "Advanced Options": {
+        "fields": [
+          "Label on Invoices",
+          "Tax Group",
+          "Include in Analytic Cost",
+          "Company",
+          "Country",
+          "Included in Price",
+          "Affect Base of Subsequent Taxes",
+          "Base Affected by Previous Taxes"
+        ],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Definition",
+      "Advanced Options"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=168&action=238"
+  },
+  "Journals": {
+    "columns": [
+      "Journal Name",
+      "Type",
+      "Journal Groups",
+      "Short Code",
+      "Default Account"
+    ],
+    "title": "Journals",
+    "actions": [],
+    "fields": [
+      "Journal Name",
+      "Type",
+      "Company"
+    ],
+    "required": [
+      "Type",
+      "Company",
+      "Short Code"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Journal Entries": {
+        "fields": [
+          "Short Code",
+          "In Hand Journal",
+          "Currency"
+        ],
+        "tables": []
+      },
+      "Advanced Settings": {
+        "fields": [
+          "Allowed account types",
+          "Allowed accounts",
+          "Lock Posted Entries with Hash"
+        ],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Journal Entries",
+      "Advanced Settings"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=169&action=231"
+  },
+  "Currencies": {
+    "columns": [
+      "Currency",
+      "Symbol",
+      "Name",
+      "Last Update",
+      "Current Rate",
+      "Active"
+    ],
+    "title": "Currencies",
+    "actions": [],
+    "fields": [
+      "Currency",
+      "Name",
+      "Active",
+      "Currency Unit",
+      "Currency Subunit"
+    ],
+    "required": [
+      "Currency"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Rates": {
+        "fields": [
+          "Enable Fixed Rate",
+          "Fetch exchange Rate"
+        ],
+        "tables": [
+          [
+            "Date",
+            "Company",
+            "Unit per PKR",
+            "PKR per Unit"
+          ]
+        ]
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Rates"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=171&action=69"
+  },
+  "Fiscal Positions": {
+    "columns": [],
+    "title": "Fiscal Positions",
+    "actions": [],
+    "fields": [
+      "Fiscal Position",
+      "Company",
+      "Detect Automatically",
+      "Foreign Tax ID",
+      "Country"
+    ],
+    "required": [
+      "Fiscal Position",
+      "Company"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Tax Mapping": {
+        "fields": [],
+        "tables": [
+          [
+            "Tax on Product",
+            "Tax to Apply"
+          ]
+        ]
+      },
+      "Account Mapping": {
+        "fields": [],
+        "tables": [
+          [
+            "Account on Product",
+            "Account to Use Instead"
+          ]
+        ]
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Tax Mapping",
+      "Account Mapping"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=172&action=253"
+  },
+  "Journal Groups": {
+    "columns": [],
+    "title": "Journal Groups",
+    "actions": [],
+    "fields": [],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [
+      [
+        "Journal Group",
+        "Excluded Journals",
+        "Company"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=173&action=232"
+  },
+  "Account Group": {
+    "columns": [
+      "Code Prefix Start",
+      "Code Prefix End",
+      "Name",
+      "Company"
+    ],
+    "title": "Account Groups",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Code Prefix",
+      "Company"
+    ],
+    "required": [
+      "Name",
+      "Company"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=191&action=277"
+  },
+  "Fiscal Years": {
+    "columns": [
+      "Name",
+      "Start Date",
+      "End Date",
+      "Company"
+    ],
+    "title": "Fiscal Years",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Start Date",
+      "End Date",
+      "Company"
+    ],
+    "required": [
+      "Name",
+      "Start Date",
+      "End Date",
+      "Company"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=269&action=339"
+  },
+  "Product Categories": {
+    "columns": [
+      "Product Category"
+    ],
+    "title": "Product Categories",
+    "actions": [],
+    "fields": [
+      "Category",
+      "Parent Category",
+      "Income Account",
+      "Expense Account"
+    ],
+    "required": [],
+    "sections": [
+      "Account Properties"
+    ],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=177&action=152"
+  },
+  "Cash Roundings": {
+    "columns": [
+      "Name",
+      "Rounding Precision",
+      "Rounding Method"
+    ],
+    "title": "Cash Roundings",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Rounding Precision",
+      "Rounding Strategy",
+      "Profit Account",
+      "Loss Account",
+      "Rounding Method"
+    ],
+    "required": [
+      "Rounding Precision",
+      "Rounding Strategy",
+      "Profit Account",
+      "Loss Account",
+      "Rounding Method"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=178&action=249"
+  },
+  "Deferred Revenue Models": {
+    "columns": [],
+    "title": "Deferred Revenue Models",
+    "actions": [],
+    "fields": [
+      "Number of Recognitions",
+      "Prorata",
+      "Company",
+      "Revenue Account",
+      "Deferred Revenue Account",
+      "Journal"
+    ],
+    "required": [
+      "Company",
+      "Revenue Account",
+      "Deferred Revenue Account",
+      "Journal"
+    ],
+    "sections": [
+      "Depreciation Method",
+      "Accounting"
+    ],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=272&action=342"
+  },
+  "Deferred Expense Models": {
+    "columns": [],
+    "title": "Deferred Expense Models",
+    "actions": [],
+    "fields": [
+      "Number of Recognitions",
+      "Prorata",
+      "Company",
+      "Deferred Expense Account",
+      "Expense Account",
+      "Journal"
+    ],
+    "required": [
+      "Company",
+      "Deferred Expense Account",
+      "Expense Account",
+      "Journal"
+    ],
+    "sections": [
+      "Depreciation Method",
+      "Accounting"
+    ],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=273&action=343"
+  },
+  "Asset Models": {
+    "columns": [],
+    "title": "Asset Models",
+    "actions": [],
+    "fields": [
+      "Method",
+      "Number of Recognitions",
+      "Prorata",
+      "Company",
+      "Fixed Asset Account",
+      "Depreciation Account",
+      "Expense Account",
+      "Journal"
+    ],
+    "required": [
+      "Method",
+      "Company",
+      "Depreciation Account",
+      "Expense Account",
+      "Journal"
+    ],
+    "sections": [
+      "Depreciation Method",
+      "Accounting"
+    ],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=336&action=418"
+  },
+  "Analytic Accounts": {
+    "columns": [],
+    "title": "Analytic Accounts",
+    "actions": [],
+    "fields": [
+      "Analytic Account",
+      "Customer",
+      "Reference",
+      "Group",
+      "Company",
+      "Currency"
+    ],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=182&action=134"
+  },
+  "Analytic Account Groups": {
+    "columns": [],
+    "title": "Analytic Account Groups",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Parent",
+      "Description",
+      "Company"
+    ],
+    "required": [
+      "Name"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=183&action=131"
+  },
+  "Analytic Tags": {
+    "columns": [],
+    "title": "Analytic Tags",
+    "actions": [],
+    "fields": [
+      "Analytic Tag",
+      "Analytic Distribution",
+      "Company"
+    ],
+    "required": [
+      "Analytic Tag"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=184&action=130"
+  },
+  "Analytic Defaults Rules": {
+    "columns": [],
+    "title": "Analytic Defaults Rules",
+    "actions": [],
+    "fields": [
+      "Analytic Account",
+      "Tags",
+      "Product",
+      "Partner",
+      "User",
+      "Account",
+      "Start Date",
+      "End Date",
+      "Company"
+    ],
+    "required": [],
+    "sections": [
+      "Analytic Default Rule",
+      "Conditions"
+    ],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=185&action=263"
+  },
+  "Account Finance Reports": {
+    "columns": [
+      "Name",
+      "Parent Menu",
+      "Company",
+      "Country"
+    ],
+    "title": "Finance Reports",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Based on date ranges",
+      "Company",
+      "Parent Menu",
+      "Country",
+      "Report Menu",
+      "Is Expanded",
+      "Allow Comparison",
+      "Allow Filter By Journal Group",
+      "Allow Filter By Journal"
+    ],
+    "required": [],
+    "sections": [
+      "Report Settings",
+      "Available Filters & Options"
+    ],
+    "states": [],
+    "tabContent": {
+      "Sections": {
+        "fields": [],
+        "tables": [
+          [
+            "Section Name",
+            "Section Code",
+            "Level"
+          ]
+        ]
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Sections"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=278&action=344"
+  },
+  "Vendor Receipts": {
+    "columns": [
+      "Number",
+      "Vendor",
+      "Bill Date",
+      "Due Date",
+      "Reference",
+      "Next Activity",
+      "Company Currency",
+      "Tax Excluded",
+      "Total",
+      "Receipt Currency",
+      "Total in Currency",
+      "Status"
+    ],
+    "title": "Receipts",
+    "actions": [
+      "Confirm"
+    ],
+    "fields": [
+      "Vendor",
+      "Bill Reference",
+      "Payment Reference",
+      "Recipient Bank",
+      "Bill Date",
+      "Accounting Date",
+      "Due Date",
+      "Journal",
+      "Label",
+      "HBL Number",
+      "Ex.Rate",
+      "Remarks"
+    ],
+    "required": [
+      "Accounting Date"
+    ],
+    "sections": [],
+    "states": [
+      "Posted",
+      "Draft"
+    ],
+    "tabContent": {
+      "Invoice Lines": {
+        "fields": [
+          "Total"
+        ],
+        "tables": [
+          [
+            "Product",
+            "Label",
+            "Account",
+            "Container Size/Type",
+            "Analytic Account",
+            "Analytic Tags",
+            "Quantity",
+            "UoM",
+            "Price",
+            "Taxes",
+            "Subtotal"
+          ]
+        ]
+      },
+      "Journal Items": {
+        "fields": [],
+        "tables": [
+          [
+            "Account",
+            "Label",
+            "Analytic Tags",
+            "Debit",
+            "Credit",
+            "Tax Grids"
+          ]
+        ]
+      },
+      "Terms & Conditions": {
+        "fields": [
+          "Template",
+          "Terms and conditions"
+        ],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Invoice Lines",
+      "Journal Items",
+      "Terms & Conditions"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=134&action=224"
+  },
+  "Vendor Payments": {
+    "columns": [
+      "Date",
+      "Number",
+      "Journal",
+      "Payment Method",
+      "Vendor",
+      "Cheque/Pay Order number",
+      "Cheque Date",
+      "Bill Number",
+      "Amount",
+      "Status"
+    ],
+    "title": "Payments",
+    "actions": [
+      "Confirm",
+      "Cancel"
+    ],
+    "fields": [
+      "Internal Transfer",
+      "Payment Type",
+      "Send",
+      "Receive",
+      "Vendor",
+      "Amount",
+      "Date",
+      "Memo",
+      "Balance Amount",
+      "Outstanding Balance",
+      "Remarks",
+      "Journal",
+      "Payment Method",
+      "Vendor Bank Account",
+      "Withholding Tax",
+      "Place of Collection",
+      "Cheque/Pay Order number",
+      "Payer",
+      "Cheque Date"
+    ],
+    "required": [
+      "Payment Type",
+      "Date",
+      "Journal",
+      "Payment Method"
+    ],
+    "sections": [],
+    "states": [
+      "Posted",
+      "Draft"
+    ],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=135&action=197"
+  },
+  "Vendor Vendors": {
+    "columns": [],
+    "title": "Vendors",
+    "actions": [],
+    "fields": [
+      "Individual",
+      "Company",
+      "Mark As Default",
+      "Party Types",
+      "Freight Carrier",
+      "Ownership NTN",
+      "Phone",
+      "Mobile",
+      "Fax",
+      "Email",
+      "Website",
+      "Tags",
+      "Contact Person"
+    ],
+    "required": [
+      "Party Types"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Addresses": {
+        "fields": [],
+        "tables": []
+      },
+      "Sales & Purchase": {
+        "fields": [
+          "Salesperson",
+          "Payment Terms",
+          "Pricelist",
+          "Payment Terms",
+          "Fiscal Position",
+          "Reference",
+          "Company",
+          "Industry"
+        ],
+        "tables": []
+      },
+      "Internal Notes": {
+        "fields": [],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Addresses",
+      "Sales & Purchase",
+      "Invoicing",
+      "Internal Notes"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=137&action=255"
+  },
+  "Container ISO Group": {
+    "columns": [
+      "Code",
+      "Description"
+    ],
+    "title": "Container ISO Group",
+    "actions": [],
+    "fields": [],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [
+      [
+        "Code",
+        "Description"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=207&action=287"
+  },
+  "Container ISO Code": {
+    "columns": [
+      "Code",
+      "Description",
+      "Length",
+      "Height"
+    ],
+    "title": "Container ISO Code",
+    "actions": [],
+    "fields": [],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [
+      [
+        "Code",
+        "Description",
+        "Length",
+        "Height"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=208&action=288"
+  },
+  "Transport Modes": {
+    "columns": [
+      "Code",
+      "Name",
+      "Mode Type",
+      "Active"
+    ],
+    "title": "Transport Mode",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Code",
+      "Mode Type",
+      "Sea",
+      "Land",
+      "Air",
+      "Active",
+      "Allowed For Route"
+    ],
+    "required": [
+      "Code",
+      "Mode Type",
+      "Allowed For Route"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Summary": {
+        "fields": [],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Summary"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=210&action=290"
+  },
+  "Shipment Types": {
+    "columns": [
+      "Code",
+      "Name",
+      "Active"
+    ],
+    "title": "Shipment Type",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Code",
+      "Active",
+      "Is Courier Shipment"
+    ],
+    "required": [
+      "Code"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Summary": {
+        "fields": [],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Summary"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=211&action=291"
+  },
+  "Cargo Types": {
+    "columns": [
+      "Code",
+      "Name",
+      "Transport Mode",
+      "Active"
+    ],
+    "title": "Cargo Type",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Code",
+      "Transport Mode",
+      "Is Package Group",
+      "Active",
+      "Is Courier Shipment"
+    ],
+    "required": [
+      "Code",
+      "Transport Mode"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Summary": {
+        "fields": [],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Summary"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=212&action=292"
+  },
+  "Consolidation Types": {
+    "columns": [
+      "Code",
+      "Name",
+      "Active"
+    ],
+    "title": "Consolidation Type",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Code",
+      "Active"
+    ],
+    "required": [
+      "Code"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Summary": {
+        "fields": [],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Summary"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=213&action=293"
+  },
+  "Service Modes": {
+    "columns": [
+      "Code",
+      "Name",
+      "Active"
+    ],
+    "title": "Service Mode",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Code",
+      "Active"
+    ],
+    "required": [
+      "Code"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Summary": {
+        "fields": [],
+        "tables": []
+      },
+      "Configurations": {
+        "fields": [
+          "Have Main Carriage"
+        ],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Summary",
+      "Configurations"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=214&action=294"
+  },
+  "Container Service Modes": {
+    "columns": [
+      "Code",
+      "Name",
+      "Active"
+    ],
+    "title": "Container Service Mode",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Code",
+      "Active"
+    ],
+    "required": [
+      "Code"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Summary": {
+        "fields": [],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Summary"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=215&action=295"
+  },
+  "Event Types": {
+    "columns": [
+      "Event Code",
+      "Event Name"
+    ],
+    "title": "Event Type",
+    "actions": [],
+    "fields": [
+      "Event Name",
+      "Event Code",
+      "Public Visible"
+    ],
+    "required": [
+      "Event Code"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Summary": {
+        "fields": [],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Summary"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=226&action=306"
+  },
+  "Document Types": {
+    "columns": [
+      "Document Type",
+      "Related Model",
+      "Document Mode",
+      "Active"
+    ],
+    "title": "Document Type",
+    "actions": [],
+    "fields": [
+      "Document Type",
+      "Related Model",
+      "Document Mode",
+      "Document Report"
+    ],
+    "required": [
+      "Related Model",
+      "Document Mode"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=233&action=312"
+  },
+  "Adjustment Ratio Type": {
+    "columns": [
+      "Name",
+      "Is Package Group"
+    ],
+    "title": "Adjustment Ratio Type",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Is Package Group"
+    ],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=243&action=316"
+  },
+  "Measurement Basis": {
+    "columns": [
+      "Name",
+      "Transport Mode",
+      "Package Group",
+      "Active"
+    ],
+    "title": "Measurement Basis",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Transport Mode",
+      "Package Group"
+    ],
+    "required": [
+      "Package Group"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=244&action=317"
+  },
+  "Charge Type Tags": {
+    "columns": [
+      "Name",
+      "Description"
+    ],
+    "title": "Charge Type Tag",
+    "actions": [],
+    "fields": [],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [
+      [
+        "Name",
+        "Description"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=344&action=458"
+  },
+  "Shipment Job Type": {
+    "columns": [
+      "Name",
+      "Code"
+    ],
+    "title": "Job Types",
+    "actions": [],
+    "fields": [],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [
+      [
+        "Name",
+        "Code"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=258&action=327"
+  },
+  "Freight Shipment Tag": {
+    "columns": [],
+    "title": "Freight Shipment Tag",
+    "actions": [],
+    "fields": [],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [
+      [
+        "Name"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=247&action=319"
+  },
+  "HAZ Class": {
+    "columns": [
+      "Name",
+      "Description"
+    ],
+    "title": "HAZ Class",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Description"
+    ],
+    "required": [
+      "Name"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=251&action=320"
+  },
+  "HAZ Sub Class": {
+    "columns": [
+      "Name",
+      "HAZ Class"
+    ],
+    "title": "HAZ Sub Class",
+    "actions": [],
+    "fields": [
+      "Name",
+      "HAZ Class"
+    ],
+    "required": [
+      "Name",
+      "HAZ Class"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=252&action=321"
+  },
+  "Package Info": {
+    "columns": [
+      "Code",
+      "Kind",
+      "Type",
+      "Material Code",
+      "Material",
+      "Category"
+    ],
+    "title": "Package Info",
+    "actions": [],
+    "fields": [
+      "Code",
+      "Kind",
+      "Type",
+      "Material Code",
+      "Material",
+      "Category"
+    ],
+    "required": [
+      "Code",
+      "Type",
+      "Material"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=253&action=322"
+  },
+  "Charge Master": {
+    "columns": [
+      "Product Name",
+      "Internal Reference",
+      "Sales Price",
+      "Cost",
+      "Unit of Measure"
+    ],
+    "title": "Charge Master",
+    "actions": [],
+    "fields": [
+      "Product Name"
+    ],
+    "required": [
+      "Product Type",
+      "Measurement Basis",
+      "Unit of Measure",
+      "Purchase UoM",
+      "Product Category",
+      "Company"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "General Information": {
+        "fields": [
+          "Product Type",
+          "Measurement Basis",
+          "Charge Type",
+          "Parties",
+          "Charge Type Tag",
+          "Unit of Measure",
+          "Purchase UoM",
+          "Sales Price",
+          "Customer Taxes",
+          "Cost",
+          "Product Category",
+          "Internal Reference",
+          "Allow Zero Invoice",
+          "Company"
+        ],
+        "tables": []
+      },
+      "Purchase": {
+        "fields": [
+          "Vendor Taxes"
+        ],
+        "tables": []
+      },
+      "Accounting": {
+        "fields": [
+          "Income Account",
+          "Margin Income Account",
+          "Sharing Income Account",
+          "Expense Account",
+          "Margin Expense Account"
+        ],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "General Information",
+      "Purchase",
+      "Accounting"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=227&action=307"
+  },
+  "Container Activity": {
+    "columns": [
+      "Activity Description",
+      "Code",
+      "Activity Code",
+      "Activity Mode",
+      "Status",
+      "Location",
+      "Sys Activity Code"
+    ],
+    "title": "Container Activity",
+    "actions": [],
+    "fields": [
+      "Activity Description",
+      "Code",
+      "Activity Code",
+      "Sys Activity Code",
+      "Activity Mode",
+      "Last Activity",
+      "Status",
+      "Location",
+      "Remarks",
+      "Default Activity"
+    ],
+    "required": [
+      "Code",
+      "Activity Code",
+      "Sys Activity Code",
+      "Activity Mode"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=254&action=323"
+  },
+  "Charges Tariff": {
+    "columns": [
+      "Tariff Name",
+      "Tariff Type",
+      "Shipping Line",
+      "Operation",
+      "Valid From",
+      "Valid to"
+    ],
+    "title": "Charges Tariff",
+    "actions": [
+      "Approve",
+      "UnApprove"
+    ],
+    "fields": [
+      "Buy Tariff",
+      "Sell Tariff",
+      "Tariff Name",
+      "Operation",
+      "Transport Mode",
+      "Shipping Line",
+      "Valid From",
+      "Tariff Base",
+      "Cargo Types",
+      "Company",
+      "MTY Move",
+      "Transhipment",
+      "Principal",
+      "Currency",
+      "Origin Country",
+      "Origin",
+      "Origin Port",
+      "Destination Country",
+      "Destination",
+      "Destination Port"
+    ],
+    "required": [
+      "Operation",
+      "Transport Mode",
+      "Tariff Base",
+      "Cargo Types",
+      "Currency"
+    ],
+    "sections": [
+      "General",
+      "Location"
+    ],
+    "states": [
+      "Unapproved",
+      "Approved",
+      "Draft"
+    ],
+    "tabContent": {
+      "Charges": {
+        "fields": [],
+        "tables": [
+          [
+            "Charges",
+            "Tariff Base",
+            "Measurement Type"
+          ]
+        ]
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Charges"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=293&action=358"
+  },
+  "Freight Product": {
+    "columns": [],
+    "title": "Freight Product",
+    "actions": [],
+    "fields": [
+      "Freight Product",
+      "Model",
+      "Product Type"
+    ],
+    "required": [
+      "Model",
+      "Product Type"
+    ],
+    "sections": [
+      "Shipment Matching Rule"
+    ],
+    "states": [],
+    "tabContent": {
+      "Summary": {
+        "fields": [],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Summary"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=204&action=283"
+  },
+  "Unit of Measures": {
+    "columns": [
+      "Unit of Measure Category",
+      "Uom"
+    ],
+    "title": "Units of Measure Categories",
+    "actions": [],
+    "fields": [
+      "Unit of Measure Category"
+    ],
+    "required": [
+      "Unit of Measure Category"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Units of Measure": {
+        "fields": [],
+        "tables": [
+          [
+            "Unit of Measure",
+            "Transport Mode",
+            "Type",
+            "Ratio",
+            "Active",
+            "Rounding Precision"
+          ]
+        ]
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Units of Measure"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=200&action=91"
+  },
+  "EDI Mapping Type": {
+    "columns": [],
+    "title": "Edi Data Map Type",
+    "actions": [],
+    "fields": [
+      "Map Type Name",
+      "Model",
+      "Field",
+      "Active"
+    ],
+    "required": [
+      "Model",
+      "Field",
+      "Active"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=300&action=364"
+  },
+  "EDI Template": {
+    "columns": [],
+    "title": "Edi Template",
+    "actions": [],
+    "fields": [
+      "Template Name",
+      "Short Code",
+      "Model",
+      "Modes",
+      "Comman Xpath",
+      "Export Json Spec",
+      "Active",
+      "Description",
+      "Export XSD File"
+    ],
+    "required": [
+      "Short Code",
+      "Model",
+      "Modes",
+      "Export Json Spec",
+      "Active"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Template Maps": {
+        "fields": [
+          "EDI File"
+        ],
+        "tables": [
+          [
+            "Field Map",
+            "Find based on",
+            "XPath"
+          ]
+        ]
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Template Maps"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=299&action=362"
+  },
+  "Product JSON Specifications": {
+    "columns": [],
+    "title": "Product Json Specification",
+    "actions": [],
+    "fields": [
+      "Specification Name",
+      "Model",
+      "Product Domain",
+      "Empty String (Non-Bool)",
+      "Keep Structure",
+      "Json Type",
+      "Summary"
+    ],
+    "required": [
+      "Model",
+      "Json Type"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Dependency With Specification": {
+        "fields": [],
+        "tables": [
+          [
+            "Property",
+            "Property",
+            "Property Specification"
+          ]
+        ]
+      },
+      "Linked Properties": {
+        "fields": [],
+        "tables": [
+          [
+            "Display Name"
+          ]
+        ]
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Properties",
+      "Dependency With Specification",
+      "Linked Properties"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=262&action=330"
+  },
+  "Cities": {
+    "columns": [
+      "Name",
+      "Code",
+      "Zip",
+      "Country",
+      "State"
+    ],
+    "title": "Cities",
+    "actions": [],
+    "fields": [],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [
+      [
+        "Name",
+        "Code",
+        "Zip",
+        "Country",
+        "State"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=232&action=311"
+  },
+  "UN/LOCODE Locations": {
+    "columns": [
+      "Location Name",
+      "Country",
+      "LOC Code",
+      "Sub Division",
+      "Coordinates"
+    ],
+    "title": "UN/LOCODE Locations",
+    "actions": [],
+    "fields": [
+      "Location Name",
+      "Country",
+      "LOC Code",
+      "Coordinates",
+      "Has Rail",
+      "Has Customs",
+      "Has Seaport",
+      "Has Outport",
+      "Has Airport",
+      "Has Post",
+      "Port Name",
+      "State",
+      "Sub Division",
+      "Time Zone",
+      "Has Discharge",
+      "Has Road",
+      "Has Store",
+      "Has Unload",
+      "Has Terminal",
+      "IATA Code",
+      "Location",
+      "Location Reference"
+    ],
+    "required": [
+      "Country",
+      "LOC Code",
+      "Time Zone"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=218&action=298"
+  },
+  "Serial Number": {
+    "columns": [
+      "Name",
+      "Freight Product",
+      "Model",
+      "Field",
+      "Company"
+    ],
+    "title": "Serial Number",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Code",
+      "Model",
+      "Freight Product",
+      "Field",
+      "Company",
+      "Date Field",
+      "Sequence",
+      "Step",
+      "Sequence Size",
+      "Format"
+    ],
+    "required": [
+      "Model",
+      "Field",
+      "Company",
+      "Sequence",
+      "Step",
+      "Sequence Size",
+      "Format"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=246&action=318"
+  },
+  "Companies": {
+    "columns": [
+      "Company Name",
+      "Partner"
+    ],
+    "title": "Companies",
+    "actions": [],
+    "fields": [
+      "Company Name"
+    ],
+    "required": [
+      "Code",
+      "Time Zone",
+      "Currency"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "General Information": {
+        "fields": [
+          "Code",
+          "Un/Locode",
+          "Time Zone",
+          "Address",
+          "Currency",
+          "Phone",
+          "Mobile",
+          "Email",
+          "Website",
+          "Parent Company",
+          "Company Favicon"
+        ],
+        "tables": []
+      },
+      "Registration/Tax Info": {
+        "fields": [
+          "Vat",
+          "Customs Registration Number",
+          "Agent IATA Code",
+          "Company Registration No.",
+          "Agent IATA Number",
+          "Date of Incorporation"
+        ],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "General Information",
+      "Registration/Tax Info"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=196&action=55"
+  },
+  "Departments": {
+    "columns": [
+      "ID",
+      "Department Name",
+      "User Count",
+      "Active"
+    ],
+    "title": "Departments",
+    "actions": [],
+    "fields": [
+      "Department Name"
+    ],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Allowed Groups": {
+        "fields": [],
+        "tables": [
+          [
+            "Group Name"
+          ]
+        ]
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Allowed Groups"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=264&action=333"
+  },
+  "Sales Team": {
+    "columns": [
+      "Sales Team",
+      "sales user",
+      "Company"
+    ],
+    "title": "Sales Teams",
+    "actions": [],
+    "fields": [
+      "Sales Team",
+      "Sales Manager",
+      "Company"
+    ],
+    "required": [
+      "Sales Manager"
+    ],
+    "sections": [
+      "Team Details"
+    ],
+    "states": [],
+    "tabContent": {
+      "Sales Agents": {
+        "fields": [],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Sales Agents"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=393&action=570"
+  },
+  "Document Product": {
+    "columns": [],
+    "title": "Document Product",
+    "actions": [],
+    "fields": [
+      "Freight Product",
+      "Model",
+      "Product Type"
+    ],
+    "required": [
+      "Model",
+      "Product Type"
+    ],
+    "sections": [
+      "Shipment Matching Rule"
+    ],
+    "states": [],
+    "tabContent": {
+      "Summary": {
+        "fields": [],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Summary"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=297&action=361"
+  },
+  "MRT Templates": {
+    "columns": [
+      "Report Name",
+      "Module",
+      "Show Wizard"
+    ],
+    "title": "MRT Report",
+    "actions": [],
+    "fields": [
+      "Report Name",
+      "Module",
+      "Json Spec",
+      "Output Type",
+      "Template (.mrt)",
+      "Stationery Template (.mrt)",
+      "Show Wizard",
+      "Document Type",
+      "Product Based Reporting"
+    ],
+    "required": [
+      "Module",
+      "Json Spec",
+      "Output Type",
+      "Template (.mrt)"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=295&action=359"
+  },
+  "MRT JSON Spec": {
+    "columns": [
+      "Display Name",
+      "Model"
+    ],
+    "title": "MRT Json Spec",
+    "actions": [],
+    "fields": [
+      "Specification Name",
+      "Model",
+      "Product Domain",
+      "Empty String (Non-Bool)",
+      "Keep Structure",
+      "Json Type",
+      "Summary"
+    ],
+    "required": [
+      "Model",
+      "Json Type"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Dependency With Specification": {
+        "fields": [],
+        "tables": [
+          [
+            "Property",
+            "Property",
+            "Property Specification"
+          ]
+        ]
+      },
+      "Linked Properties": {
+        "fields": [],
+        "tables": [
+          [
+            "Display Name"
+          ]
+        ]
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Properties",
+      "Dependency With Specification",
+      "Linked Properties"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=296&action=360"
+  },
+  "Docx Reports": {
+    "columns": [],
+    "title": "Docx Report Template",
+    "actions": [],
+    "fields": [
+      "Report Name",
+      "Module",
+      "Output Type",
+      "Active",
+      "Template (.docx)",
+      "Allowed Companies",
+      "Data Representation",
+      "Show Wizard"
+    ],
+    "required": [
+      "Module",
+      "Output Type",
+      "Template (.docx)",
+      "Data Representation"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Excel Document Usage": {
+        "fields": [],
+        "tables": []
+      },
+      "Default Terms & Conditions": {
+        "fields": [],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Excel Document Usage",
+      "Default Terms & Conditions"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=235&action=140"
+  },
+  "EDI Discrepancy Data": {
+    "columns": [],
+    "title": "EDI Discrepancy Data",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Map Type",
+      "Record ID",
+      "Record Value"
+    ],
+    "required": [
+      "Map Type"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=302&action=365"
+  },
+  "Job Stages": {
+    "columns": [],
+    "title": "Job Stages",
+    "actions": [],
+    "fields": [],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [
+      [
+        "Name",
+        "Active"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=256&action=325"
+  },
+  "Shipment Status": {
+    "columns": [],
+    "title": "Shipment Status",
+    "actions": [],
+    "fields": [],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [
+      [
+        "Name",
+        "Active"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=257&action=326"
+  },
+  "Journal Entries": {
+    "columns": [
+      "Date",
+      "Number",
+      "Partner",
+      "Reference",
+      "Journal",
+      "Company",
+      "Total",
+      "Status"
+    ],
+    "title": "Journal Entries",
+    "actions": [
+      "Post"
+    ],
+    "fields": [
+      "Reference",
+      "Source No.",
+      "Accounting Date",
+      "Journal",
+      "Transaction Type",
+      "Bank",
+      "Cash",
+      "Cheque number",
+      "Cheque Date",
+      "Remarks"
+    ],
+    "required": [
+      "Accounting Date"
+    ],
+    "sections": [],
+    "states": [
+      "Posted",
+      "Draft"
+    ],
+    "tabContent": {
+      "Journal Items": {
+        "fields": [],
+        "tables": [
+          [
+            "Account",
+            "Partner",
+            "Label",
+            "Analytic Tags",
+            "Currency",
+            "Debit",
+            "Credit",
+            "Tax Grids"
+          ]
+        ]
+      },
+      "Terms & Conditions": {
+        "fields": [
+          "Template",
+          "Terms and conditions"
+        ],
+        "tables": []
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Journal Items",
+      "Other Info",
+      "Terms & Conditions"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=140&action=218"
+  },
+  "Assets": {
+    "columns": [],
+    "title": "Assets",
+    "actions": [
+      "Confirm",
+      "Compute"
+    ],
+    "fields": [
+      "Asset Name",
+      "Original Value",
+      "Acquisition Date",
+      "Not Depreciable Value",
+      "Book Value",
+      "Depreciable Value",
+      "Method",
+      "Number of Recognitions",
+      "Prorata",
+      "First Recognition Date",
+      "Company",
+      "Fixed Asset Account",
+      "Depreciation Account",
+      "Expense Account",
+      "Journal"
+    ],
+    "required": [
+      "Method",
+      "Company",
+      "Fixed Asset Account",
+      "Depreciation Account",
+      "Expense Account",
+      "Journal"
+    ],
+    "sections": [
+      "Asset Values",
+      "Current Values",
+      "Depreciation Method",
+      "Accounting"
+    ],
+    "states": [
+      "Running",
+      "Draft"
+    ],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=335&action=417"
+  },
+  "Deferred Revenue": {
+    "columns": [],
+    "title": "Deferred Revenue",
+    "actions": [
+      "Confirm",
+      "Compute"
+    ],
+    "fields": [
+      "Deferred Revenue Name",
+      "Original Value",
+      "Acquisition Date",
+      "Residual Amount to Recognize",
+      "Number of Recognitions",
+      "Prorata",
+      "First Recognition Date",
+      "Company",
+      "Revenue Account",
+      "Deferred Revenue Account",
+      "Journal"
+    ],
+    "required": [
+      "Company",
+      "Revenue Account",
+      "Deferred Revenue Account",
+      "Journal"
+    ],
+    "sections": [
+      "Asset Values",
+      "Current Values",
+      "Depreciation Method",
+      "Accounting"
+    ],
+    "states": [
+      "Running",
+      "Draft"
+    ],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=271&action=340"
+  },
+  "Deferred Expenses": {
+    "columns": [],
+    "title": "Deferred Expenses",
+    "actions": [
+      "Confirm",
+      "Compute"
+    ],
+    "fields": [
+      "Deferred Expense Name",
+      "Original Value",
+      "Acquisition Date",
+      "Residual Amount to Recognize",
+      "Number of Recognitions",
+      "Prorata",
+      "First Recognition Date",
+      "Company",
+      "Deferred Expense Account",
+      "Expense Account",
+      "Journal"
+    ],
+    "required": [
+      "Company",
+      "Deferred Expense Account",
+      "Expense Account",
+      "Journal"
+    ],
+    "sections": [
+      "Asset Values",
+      "Current Values",
+      "Depreciation Method",
+      "Accounting"
+    ],
+    "states": [
+      "Running",
+      "Draft"
+    ],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=270&action=341"
+  },
+  "Repair Activity": {
+    "columns": [],
+    "title": "Repair Activity",
+    "actions": [],
+    "fields": [
+      "Activity Name",
+      "Product",
+      "Description"
+    ],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=325&action=408"
+  },
+  "Maintenance Team": {
+    "columns": [
+      "Team Name",
+      "Responsible",
+      "Team Members",
+      "Company"
+    ],
+    "title": "Maintenance Team",
+    "actions": [],
+    "fields": [],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [
+      [
+        "Team Name",
+        "Responsible",
+        "Team Members",
+        "Company"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=312&action=379"
+  },
+  "Work Centers": {
+    "columns": [],
+    "title": "Work Centers",
+    "actions": [],
+    "fields": [],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [
+      [
+        "Name",
+        "Code",
+        "Company"
+      ]
+    ],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=314&action=381"
+  },
+  "Request Type": {
+    "columns": [
+      "Name"
+    ],
+    "title": "Maintenance Request Type",
+    "actions": [],
+    "fields": [
+      "Name"
+    ],
+    "required": [],
+    "sections": [],
+    "states": [],
+    "tabContent": {
+      "Check List": {
+        "fields": [],
+        "tables": [
+          [
+            "Name",
+            "Category"
+          ]
+        ]
+      }
+    },
+    "tables": [],
+    "tabs": [
+      "Check List"
+    ],
+    "url": "https://source-erp.invalid/web#menu_id=315&action=382"
+  },
+  "Check List": {
+    "columns": [],
+    "title": "Maintenance Request Checklist",
+    "actions": [],
+    "fields": [
+      "Name",
+      "Category",
+      "Interior",
+      "Exterior",
+      "Description",
+      "Request Type"
+    ],
+    "required": [
+      "Category",
+      "Request Type"
+    ],
+    "sections": [],
+    "states": [],
+    "tabContent": {},
+    "tables": [],
+    "tabs": [],
+    "url": "https://source-erp.invalid/web#menu_id=316&action=383"
+  }
+}

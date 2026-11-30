@@ -1,0 +1,48 @@
+{
+  "Countries": {
+    "columns": [
+      "Country Name",
+      "Country Code",
+      "Country Code (3-letter)",
+      "Country Code (numeric)"
+    ],
+    "create": [
+      ""
+    ],
+    "title": "countries",
+    "url": "https://source-erp.invalid/web#menu_id=229&action=308"
+  },
+  "Fed. States": {
+    "columns": [
+      "State Name",
+      "State Code",
+      "Country"
+    ],
+    "create": [
+      ""
+    ],
+    "title": "Fed. States",
+    "url": "https://source-erp.invalid/web#menu_id=230&action=309"
+  },
+  "Country Group": {
+    "columns": [
+      "Name"
+    ],
+    "create": [
+      ""
+    ],
+    "title": "Country Group",
+    "url": "https://source-erp.invalid/web#menu_id=231&action=310"
+  },
+  "Languages": {
+    "columns": [
+      "Name",
+      "Active"
+    ],
+    "create": [
+      ""
+    ],
+    "title": "Languages",
+    "url": "https://source-erp.invalid/web#menu_id=245&action=56"
+  }
+}

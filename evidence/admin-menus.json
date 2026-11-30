@@ -1,0 +1,290 @@
+{
+  "Manage": [
+    [
+      "Incoterm",
+      "https://source-erp.invalid/web#menu_id=199&action=260"
+    ],
+    [
+      "Carriers",
+      "https://source-erp.invalid/web#menu_id=216&action=296"
+    ],
+    [
+      "Carrier Agent",
+      "https://source-erp.invalid/web#menu_id=217&action=297"
+    ],
+    [
+      "HS Codes",
+      "https://source-erp.invalid/web#menu_id=205&action=285"
+    ],
+    [
+      "UN/LOCODE Locations",
+      "https://source-erp.invalid/web#menu_id=218&action=298"
+    ],
+    [
+      "Commodity",
+      "https://source-erp.invalid/web#menu_id=219&action=299"
+    ],
+    [
+      "Custom Locations",
+      "https://source-erp.invalid/web#menu_id=225&action=305"
+    ],
+    [
+      "Outgoing Mail Servers",
+      "https://source-erp.invalid/web#menu_id=239&action=16"
+    ],
+    [
+      "Incoming Mail Servers",
+      "https://source-erp.invalid/web#menu_id=240&action=144"
+    ],
+    [
+      "Email Templates",
+      "https://source-erp.invalid/web#menu_id=241&action=127"
+    ],
+    [
+      "Charge Master",
+      "https://source-erp.invalid/web#menu_id=227&action=307"
+    ],
+    [
+      "Container Activity",
+      "https://source-erp.invalid/web#menu_id=254&action=323"
+    ],
+    [
+      "Languages",
+      "https://source-erp.invalid/web#menu_id=245&action=56"
+    ],
+    [
+      "Container Category",
+      "https://source-erp.invalid/web#menu_id=206&action=286"
+    ],
+    [
+      "Container Type",
+      "https://source-erp.invalid/web#menu_id=209&action=289"
+    ],
+    [
+      "Party Type",
+      "https://source-erp.invalid/web#menu_id=236&action=313"
+    ],
+    [
+      "Status Change Reasons",
+      "https://source-erp.invalid/web#menu_id=319&action=386"
+    ],
+    [
+      "Serial Number",
+      "https://source-erp.invalid/web#menu_id=246&action=318"
+    ],
+    [
+      "Ports",
+      "https://source-erp.invalid/web#menu_id=220&action=300"
+    ],
+    [
+      "Location Type",
+      "https://source-erp.invalid/web#menu_id=260&action=329"
+    ],
+    [
+      "Warehouse/Depot",
+      "https://source-erp.invalid/web#menu_id=242&action=315"
+    ],
+    [
+      "Terminals",
+      "https://source-erp.invalid/web#menu_id=255&action=324"
+    ],
+    [
+      "Countries",
+      "https://source-erp.invalid/web#menu_id=229&action=308"
+    ],
+    [
+      "Fed. States",
+      "https://source-erp.invalid/web#menu_id=230&action=309"
+    ],
+    [
+      "Country Group",
+      "https://source-erp.invalid/web#menu_id=231&action=310"
+    ],
+    [
+      "Cities",
+      "https://source-erp.invalid/web#menu_id=232&action=311"
+    ],
+    [
+      "Shipment Change Reason",
+      "https://source-erp.invalid/web#menu_id=303&action=369"
+    ],
+    [
+      "Vessel",
+      "https://source-erp.invalid/web#menu_id=222&action=301"
+    ],
+    [
+      "Vessel Category",
+      "https://source-erp.invalid/web#menu_id=223&action=302"
+    ],
+    [
+      "Container Registry",
+      "https://source-erp.invalid/web#menu_id=259&action=328"
+    ],
+    [
+      "Container Status",
+      "https://source-erp.invalid/web#menu_id=392&action=569"
+    ]
+  ],
+  "Companies & Users": [
+    [
+      "Companies",
+      "https://source-erp.invalid/web#menu_id=196&action=55"
+    ],
+    [
+      "Departments",
+      "https://source-erp.invalid/web#menu_id=264&action=333"
+    ],
+    [
+      "Users",
+      "https://source-erp.invalid/web#menu_id=197&action=72"
+    ],
+    [
+      "Groups",
+      "https://source-erp.invalid/web#menu_id=237&action=314"
+    ],
+    [
+      "Sales Team",
+      "https://source-erp.invalid/web#menu_id=393&action=570"
+    ],
+    [
+      "Menu Items",
+      "https://source-erp.invalid/web#menu_id=388&action=564"
+    ],
+    [
+      "Models",
+      "https://source-erp.invalid/web#menu_id=389&action=565"
+    ],
+    [
+      "Groups",
+      "https://source-erp.invalid/web#menu_id=390&action=562"
+    ]
+  ],
+  "Tariff": [
+    [
+      "Charges Tariff",
+      "https://source-erp.invalid/web#menu_id=293&action=358"
+    ]
+  ],
+  "Freight Masters": [
+    [
+      "Freight Product",
+      "https://source-erp.invalid/web#menu_id=204&action=283"
+    ],
+    [
+      "Unit of Measures",
+      "https://source-erp.invalid/web#menu_id=200&action=91"
+    ],
+    [
+      "Product JSON Specifications",
+      "https://source-erp.invalid/web#menu_id=262&action=330"
+    ],
+    [
+      "JSON Spec Importer",
+      "https://source-erp.invalid/web#menu_id=263&action=331"
+    ],
+    [
+      "EDI Template",
+      "https://source-erp.invalid/web#menu_id=299&action=362"
+    ],
+    [
+      "EDI Mapping Type",
+      "https://source-erp.invalid/web#menu_id=300&action=364"
+    ],
+    [
+      "Container ISO Group",
+      "https://source-erp.invalid/web#menu_id=207&action=287"
+    ],
+    [
+      "Container ISO Code",
+      "https://source-erp.invalid/web#menu_id=208&action=288"
+    ],
+    [
+      "Transport Modes",
+      "https://source-erp.invalid/web#menu_id=210&action=290"
+    ],
+    [
+      "Shipment Types",
+      "https://source-erp.invalid/web#menu_id=211&action=291"
+    ],
+    [
+      "Cargo Types",
+      "https://source-erp.invalid/web#menu_id=212&action=292"
+    ],
+    [
+      "Consolidation Types",
+      "https://source-erp.invalid/web#menu_id=213&action=293"
+    ],
+    [
+      "Service Modes",
+      "https://source-erp.invalid/web#menu_id=214&action=294"
+    ],
+    [
+      "Container Service Modes",
+      "https://source-erp.invalid/web#menu_id=215&action=295"
+    ],
+    [
+      "Event Types",
+      "https://source-erp.invalid/web#menu_id=226&action=306"
+    ],
+    [
+      "Document Types",
+      "https://source-erp.invalid/web#menu_id=233&action=312"
+    ],
+    [
+      "Adjustment Ratio Type",
+      "https://source-erp.invalid/web#menu_id=243&action=316"
+    ],
+    [
+      "Measurement Basis",
+      "https://source-erp.invalid/web#menu_id=244&action=317"
+    ],
+    [
+      "Charge Type Tags",
+      "https://source-erp.invalid/web#menu_id=344&action=458"
+    ],
+    [
+      "Shipment Job Type",
+      "https://source-erp.invalid/web#menu_id=258&action=327"
+    ],
+    [
+      "Freight Shipment Tag",
+      "https://source-erp.invalid/web#menu_id=247&action=319"
+    ],
+    [
+      "HAZ Class",
+      "https://source-erp.invalid/web#menu_id=251&action=320"
+    ],
+    [
+      "HAZ Sub Class",
+      "https://source-erp.invalid/web#menu_id=252&action=321"
+    ],
+    [
+      "Package Info",
+      "https://source-erp.invalid/web#menu_id=253&action=322"
+    ]
+  ],
+  "Document Reports": [
+    [
+      "Document Product",
+      "https://source-erp.invalid/web#menu_id=297&action=361"
+    ],
+    [
+      "MRT Templates",
+      "https://source-erp.invalid/web#menu_id=295&action=359"
+    ],
+    [
+      "MRT JSON Spec",
+      "https://source-erp.invalid/web#menu_id=296&action=360"
+    ],
+    [
+      "Docx Reports",
+      "https://source-erp.invalid/web#menu_id=235&action=140"
+    ]
+  ],
+  "Configurations": [
+    [
+      "EDI Discrepancy Data",
+      "https://source-erp.invalid/web#menu_id=302&action=365"
+    ]
+  ]
+}

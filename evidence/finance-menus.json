@@ -1,0 +1,324 @@
+{
+  "Customers": [
+    [
+      "Invoices",
+      "https://source-erp.invalid/web#menu_id=125&action=219"
+    ],
+    [
+      "Credit Notes",
+      "https://source-erp.invalid/web#menu_id=126&action=220"
+    ],
+    [
+      "Receipts",
+      "https://source-erp.invalid/web#menu_id=127&action=223"
+    ],
+    [
+      "Payments",
+      "https://source-erp.invalid/web#menu_id=128&action=196"
+    ],
+    [
+      "Products",
+      "https://source-erp.invalid/web#menu_id=129&action=245"
+    ],
+    [
+      "Customers",
+      "https://source-erp.invalid/web#menu_id=130&action=254"
+    ]
+  ],
+  "Vendors": [
+    [
+      "Bills",
+      "https://source-erp.invalid/web#menu_id=132&action=221"
+    ],
+    [
+      "Refunds",
+      "https://source-erp.invalid/web#menu_id=133&action=222"
+    ],
+    [
+      "Receipts",
+      "https://source-erp.invalid/web#menu_id=134&action=224"
+    ],
+    [
+      "Payments",
+      "https://source-erp.invalid/web#menu_id=135&action=197"
+    ],
+    [
+      "Products",
+      "https://source-erp.invalid/web#menu_id=136&action=246"
+    ],
+    [
+      "Vendors",
+      "https://source-erp.invalid/web#menu_id=137&action=255"
+    ]
+  ],
+  "Accounting": [
+    [
+      "Journal Entries",
+      "https://source-erp.invalid/web#menu_id=140&action=218"
+    ],
+    [
+      "Sales",
+      "https://source-erp.invalid/web#menu_id=143&action=210"
+    ],
+    [
+      "Purchases",
+      "https://source-erp.invalid/web#menu_id=144&action=211"
+    ],
+    [
+      "Bank and Cash",
+      "https://source-erp.invalid/web#menu_id=145&action=212"
+    ],
+    [
+      "Miscellaneous",
+      "https://source-erp.invalid/web#menu_id=146&action=213"
+    ],
+    [
+      "General Ledger",
+      "https://source-erp.invalid/web#menu_id=148&action=214"
+    ],
+    [
+      "Partner Ledger",
+      "https://source-erp.invalid/web#menu_id=149&action=215"
+    ],
+    [
+      "Deferred Expenses",
+      "https://source-erp.invalid/web#menu_id=270&action=341"
+    ],
+    [
+      "Deferred Revenue",
+      "https://source-erp.invalid/web#menu_id=271&action=340"
+    ],
+    [
+      "Assets",
+      "https://source-erp.invalid/web#menu_id=335&action=417"
+    ],
+    [
+      "Automatic Transfer",
+      "https://source-erp.invalid/web#menu_id=384&action=558"
+    ],
+    [
+      "Security Deposit",
+      "https://source-erp.invalid/web#menu_id=289&action=356"
+    ],
+    [
+      "PDC Payments",
+      "https://source-erp.invalid/web#menu_id=333&action=416"
+    ],
+    [
+      "Principal SOA Summary",
+      "https://source-erp.invalid/web#menu_id=380&action=521"
+    ],
+    [
+      "Reconciliation",
+      "https://source-erp.invalid/web#menu_id=340&action=425"
+    ],
+    [
+      "Lock Dates",
+      "https://source-erp.invalid/web#menu_id=371&action=504"
+    ],
+    [
+      "Import Statement",
+      "https://source-erp.invalid/web#menu_id=337&action=419"
+    ]
+  ],
+  "Reporting": [
+    [
+      "Invoice Analysis",
+      "https://source-erp.invalid/web#menu_id=156&action=248"
+    ],
+    [
+      "Product Margins",
+      "https://source-erp.invalid/web#menu_id=338&action=420"
+    ],
+    [
+      "Accounting: Principal SOA Report",
+      "https://source-erp.invalid/web#menu_id=374&action=513"
+    ],
+    [
+      "Balance Sheet",
+      "https://source-erp.invalid/web#menu_id=280&action=348"
+    ],
+    [
+      "Profit & Loss",
+      "https://source-erp.invalid/web#menu_id=279&action=347"
+    ],
+    [
+      "Customer Due Report",
+      "https://source-erp.invalid/web#menu_id=370&action=496"
+    ],
+    [
+      "Invoices List: Vessel/Voyage wise",
+      "https://source-erp.invalid/web#menu_id=373&action=512"
+    ],
+    [
+      "Bank Ledger Report: Detailed",
+      "https://source-erp.invalid/web#menu_id=383&action=524"
+    ],
+    [
+      "Accounting: Tax Report",
+      "https://source-erp.invalid/web#menu_id=377&action=517"
+    ],
+    [
+      "Tax Report",
+      "https://source-erp.invalid/web#menu_id=285&action=353"
+    ],
+    [
+      "General Ledger",
+      "https://source-erp.invalid/web#menu_id=367&action=571"
+    ],
+    [
+      "Customer Statement Of Account",
+      "https://source-erp.invalid/web#menu_id=329&action=412"
+    ],
+    [
+      "Trial Balance",
+      "https://source-erp.invalid/web#menu_id=286&action=493"
+    ],
+    [
+      "Partner Ledger",
+      "https://source-erp.invalid/web#menu_id=366&action=491"
+    ],
+    [
+      "Balance Confirmation Report",
+      "https://source-erp.invalid/web#menu_id=287&action=355"
+    ],
+    [
+      "Aged Payable",
+      "https://source-erp.invalid/web#menu_id=368&action=494"
+    ],
+    [
+      "Aged Receivable",
+      "https://source-erp.invalid/web#menu_id=369&action=495"
+    ]
+  ],
+  "Configuration": [
+    [
+      "Settings",
+      "https://source-erp.invalid/web#menu_id=159&action=252"
+    ],
+    [
+      "Payment Terms",
+      "https://source-erp.invalid/web#menu_id=161&action=240"
+    ],
+    [
+      "Incoterms",
+      "https://source-erp.invalid/web#menu_id=162&action=260"
+    ],
+    [
+      "Invoice Terms & Condition",
+      "https://source-erp.invalid/web#menu_id=192&action=279"
+    ],
+    [
+      "Add a Bank Account",
+      "https://source-erp.invalid/web#menu_id=164&action=243"
+    ],
+    [
+      "Banks",
+      "https://source-erp.invalid/web#menu_id=248&action=63"
+    ],
+    [
+      "Bank Accounts",
+      "https://source-erp.invalid/web#menu_id=249&action=64"
+    ],
+    [
+      "Reconciliation Models",
+      "https://source-erp.invalid/web#menu_id=165&action=237"
+    ],
+    [
+      "Cheque Book Master",
+      "https://source-erp.invalid/web#menu_id=378&action=520"
+    ],
+    [
+      "Chart of Accounts",
+      "https://source-erp.invalid/web#menu_id=167&action=229"
+    ],
+    [
+      "Taxes",
+      "https://source-erp.invalid/web#menu_id=168&action=238"
+    ],
+    [
+      "Journals",
+      "https://source-erp.invalid/web#menu_id=169&action=231"
+    ],
+    [
+      "Currencies",
+      "https://source-erp.invalid/web#menu_id=171&action=69"
+    ],
+    [
+      "Fiscal Positions",
+      "https://source-erp.invalid/web#menu_id=172&action=253"
+    ],
+    [
+      "Journal Groups",
+      "https://source-erp.invalid/web#menu_id=173&action=232"
+    ],
+    [
+      "Account Group",
+      "https://source-erp.invalid/web#menu_id=191&action=277"
+    ],
+    [
+      "Fiscal Years",
+      "https://source-erp.invalid/web#menu_id=269&action=339"
+    ],
+    [
+      "Statement Sheet Mappings",
+      "https://source-erp.invalid/web#menu_id=339&action=421"
+    ],
+    [
+      "Chart Of Account Sequence",
+      "https://source-erp.invalid/web#menu_id=332&action=414"
+    ],
+    [
+      "Opening Balance of Chart of Account",
+      "https://source-erp.invalid/web#menu_id=190&action=276"
+    ],
+    [
+      "Payment Acquirers",
+      "https://source-erp.invalid/web#menu_id=186&action=269"
+    ],
+    [
+      "Product Categories",
+      "https://source-erp.invalid/web#menu_id=177&action=152"
+    ],
+    [
+      "Cash Roundings",
+      "https://source-erp.invalid/web#menu_id=178&action=249"
+    ],
+    [
+      "Deferred Revenue Models",
+      "https://source-erp.invalid/web#menu_id=272&action=342"
+    ],
+    [
+      "Deferred Expense Models",
+      "https://source-erp.invalid/web#menu_id=273&action=343"
+    ],
+    [
+      "Asset Models",
+      "https://source-erp.invalid/web#menu_id=336&action=418"
+    ],
+    [
+      "Analytic Items",
+      "https://source-erp.invalid/web#menu_id=180&action=135"
+    ],
+    [
+      "Analytic Accounts",
+      "https://source-erp.invalid/web#menu_id=182&action=134"
+    ],
+    [
+      "Analytic Account Groups",
+      "https://source-erp.invalid/web#menu_id=183&action=131"
+    ],
+    [
+      "Analytic Tags",
+      "https://source-erp.invalid/web#menu_id=184&action=130"
+    ],
+    [
+      "Analytic Defaults Rules",
+      "https://source-erp.invalid/web#menu_id=185&action=263"
+    ],
+    [
+      "Account Finance Reports",
+      "https://source-erp.invalid/web#menu_id=278&action=344"
+    ]
+  ]
+}
