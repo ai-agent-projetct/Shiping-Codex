@@ -106,6 +106,30 @@ test('authenticated records, transitions, audit, imports and accounting work tog
       assert.equal((await request(url([{...created,operator:'contains'}]))).status,422);
       assert.equal((await request(jobs+'?field=Shipment+Date&contains=2026-11')).data.total,1);
     });
+    await t.test('job grouping counts all matching records and pages into a selected group',async()=>{
+      const jobs='/api/records/export_jobs';
+      const insert=app.db.prepare('INSERT INTO records(model,number,state,data,created_at,updated_at) VALUES(?,?,?,?,?,?)');
+      const now='2026-11-26T12:00:00Z';
+      insert.run('export_jobs','GROUP-A','Created',JSON.stringify({Customer:'Demo Customer','Voyage No':'001'}),now,now);
+      insert.run('export_jobs','GROUP-B','Cancelled',JSON.stringify({Customer:'Demo Customer','Voyage Number':'002'}),now,now);
+      insert.run('export_jobs','GROUP-C','Cancelled',JSON.stringify({Customer:'Other Customer'}),now,now);
+
+      const grouped=await request(jobs+'?groupBy=State&limit=1&q=Demo+Customer&page=2');
+      assert.equal(grouped.status,200);
+      assert.equal(grouped.data.total,2);
+      assert.deepEqual(grouped.data.records,[]);
+      assert.deepEqual(grouped.data.groups,[{value:'Created',count:2}]);
+      const page=await request(jobs+'?groupBy=State&groupValue=Created&limit=1&page=2');
+      assert.equal(page.status,200);
+      assert.equal(page.data.total,2);
+      assert.equal(page.data.records[0].values['Pre Booking'],booking.number);
+
+      const voyage=await request(jobs+'?groupBy=Voyage+Number');
+      assert.deepEqual(voyage.data.groups,[{value:'',count:1},{value:'001',count:2},{value:'002',count:1}]);
+      const sorted=await request(jobs+'?sort=Voyage+Number&direction=desc&limit=1');
+      assert.equal(sorted.data.records[0].number,'GROUP-B');
+      assert.equal((await request(jobs+'?groupBy=Unlisted')).status,422);
+    });
     await t.test('notes and status changes have an audit trail',async()=>{
       assert.equal((await request(`/api/records/bookings/${booking.id}/note`,'POST',{body:'Inspect container before release'})).status,201);
       const events=(await request(`/api/records/bookings/${booking.id}/activity`)).data.activity;

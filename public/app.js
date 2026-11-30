@@ -13,7 +13,8 @@ import { isOperationReportModel, loadOperationReport, renderRepairJobToolbar } f
 import { loadDiscuss, loadRecordCommunication, loadCommunicationSummary, communicationAction } from './communication.mjs';
 import { documentChoices, renderShippingDocument } from './shipping-documents.mjs';
 import { renderChargeAssignment, chargeAssignmentAction } from './charge-assignment.mjs';
-import { bindCustomFilter, describeListFilters, normalizeListFilters, renderCustomFilter } from './list-filters.mjs';
+import { bindCustomFilter, collectionFields, describeListFilters, normalizeListFilters, renderCustomFilter } from './list-filters.mjs';
+import { isSeaJobList, optionalJobColumns } from './job-lists.mjs';
 
 const root = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
@@ -160,6 +161,29 @@ function searchParams() {
   }
   return params;
 }
+const columnPreferenceKey=()=>`job-columns:${ctx.user.id}:${ctx.model}`;
+function savedJobColumns() {
+  try {
+    const saved=JSON.parse(localStorage.getItem(columnPreferenceKey()));
+    return Array.isArray(saved) ? optionalJobColumns.filter(field=>saved.includes(field)) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function loadJobGroup(value,page) {
+  const ticket=generation;
+  const query=searchParams();
+  query.set('groupBy',ctx.group);
+  query.set('groupValue',value);
+  query.set('page',page);
+  const rows=await api(recordsPath()+'?'+query);
+  if (ticket===generation) {
+    ctx.jobGroupPages.set(value,rows);
+    render();
+  }
+}
+
 const referenceData=()=>api('/api/references');
 async function loadRoute() {
   if (!ctx.user || !ctx.catalog) return;
@@ -175,6 +199,7 @@ async function loadRoute() {
     bankPreview:null,bankMatched:false,bankPage:1,bankMatch:null,bankImportResult:null,documentPreview:null,documentImportResult:null,adminQuery:'',view:ctx.catalog.models[model].view || 'list',calendarMode:'Week'
   });
   Object.assign(ctx,{module,model,def:ctx.catalog.models[model],record:null,edit:false,draft:{},tab:ctx.catalog.models[model].tabs?.[0] || '',activity:[],attachments:[],error:'',loading:true});
+  if (isSeaJobList(model)) ctx.optionalColumns=savedJobColumns();
   if(model==='container_movements' && ctx.pendingJob) {ctx.query=ctx.pendingJob;ctx.pendingJob=null;}
   render();
   try {
@@ -205,8 +230,9 @@ async function loadRoute() {
     else if (ctx.def.coverage !== 'menu-only' && !['discuss','directory'].includes(ctx.def.view)) {
       const query=searchParams();
       query.set('page',ctx.page);query.set('limit',80);
+      if (ctx.group && isSeaJobList(model)) query.set('groupBy',ctx.group);
       const list = await api(recordsPath()+'?'+query);
-      result = {records:list.records,total:list.total};
+      result = {records:list.records,total:list.total,jobGroups:list.groups,jobGroupPages:new Map()};
       if (ctx.def.view === 'settings') {
         result.record = list.records[0] || null;
         result.edit = !result.record;
@@ -241,6 +267,11 @@ function topbar() {
 function actionValue(action, label, value, selected) {
   return button(action,(selected?'✓ ':'')+h(label),`data-value="${h(value)}"`);
 }
+function jobGroupMenu() {
+  const options=collectionFields(ctx.def,ctx.model).map(field=>`<option>${h(field)}</option>`).join('');
+  return actionValue('group','State','State',ctx.group==='State')+
+    `<details class="custom-group"><summary>Add Custom Group</summary><form class="job-group-form"><label>Field<select name="field">${options}</select></label><button type="submit" class="primary">Apply</button></form></details>`;
+}
 function control() {
   const {def,record,edit} = ctx;
   const form = isForm();
@@ -267,9 +298,10 @@ function control() {
   } else if (browsable) {
     const exportParams=searchParams();
     if(ctx.selectedIds?.length)exportParams.set('ids',ctx.selectedIds.join(','));
-    actions = (def.readOnly||def.workflowOnly?'':button('new','Create','class="primary"'))+`<a class="export-btn" href="${recordsPath()}/export?${h(exportParams)}" aria-label="Export records" title="Export records">${icon('f019')} ${ctx.selectedIds?.length?h(ctx.selectedIds.length)+' selected':''}</a>`;
+    const exportLabel=ctx.selectedIds?.length ? (isSeaJobList(ctx.model)?'Export ':'')+ctx.selectedIds.length+' selected' : isSeaJobList(ctx.model)?'Export All':'';
+    actions = (def.readOnly||def.workflowOnly?'':button('new','Create','class="primary"'))+`<a class="export-btn" href="${recordsPath()}/export?${h(exportParams)}" aria-label="${h(exportLabel || 'Export records')}" title="${h(exportLabel || 'Export records')}">${icon('f019')} ${h(exportLabel)}</a>`;
     const filters = [
-      renderCustomFilter(def,ctx.conditions),
+      renderCustomFilter(def,ctx.conditions,ctx.model),
       actionValue('filter','All records','',!ctx.stateFilter && !ctx.archived && !ctx.preset && !ctx.conditions.length && !ctx.legacyFilter),
       ...(def.filters||[]).filter(f=>!def.states?.includes(f)).map(s=>actionValue('preset',s,s,s===ctx.preset)),
       ...(def.states||[]).map(s=>actionValue('filter',s,s,s===ctx.stateFilter)),
@@ -277,7 +309,7 @@ function control() {
     ];
     const groups = ['None',...(def.groupBy || [...(def.states?.length?['State']:[]),...(def.columns || []).slice(0,3)])];
     searchActions = dropdown(icon('f0b0')+' Filters',filters.join(''))+
-      dropdown(icon('f03a')+' Group By',[...new Set(groups)].map(g=>actionValue('group',g,g==='None'?'':g,ctx.group===g)).join(''))+
+      dropdown(icon('f03a')+' Group By',isSeaJobList(ctx.model)?jobGroupMenu():[...new Set(groups)].map(g=>actionValue('group',g,g==='None'?'':g,ctx.group===g)).join(''))+
       dropdown(icon('f005')+' Favorites',button('save-search','Save current search')+button('load-search','Load saved search')+(def.readOnly||def.workflowOnly?'':button('import','Import records')))+
       `<div class="pager"><span>${ctx.total ? ((ctx.page-1)*80+1)+'–'+Math.min(ctx.page*80,ctx.total) : '0'} / ${ctx.total || 0}</span>${button('previous',icon('f053'),`aria-label="Previous page" ${ctx.page<=1?'disabled':''}`)}${button('next',icon('f054'),`aria-label="Next page" ${ctx.page*80>=ctx.total?'disabled':''}`)}</div>`;
     if (['kanban','calendar'].includes(def.view)) searchActions += [def.view,'list'].map(v=>button('view',icon(v==='kanban'?'f009':v==='calendar'?'f073':'f03a'),`class="viewbtn ${ctx.view===v?'active':''}" title="${v}" aria-label="${v} view" data-value="${v}"`)).join('');
@@ -285,7 +317,8 @@ function control() {
   const filterLabel=ctx.stateFilter || ctx.preset;
   const customLabel=ctx.legacyFilter ? ctx.legacyFilter.field+' contains '+ctx.legacyFilter.contains : describeListFilters(def,ctx.conditions);
   const customChip=customLabel ? `<span class="search-chip custom-filter-chip" title="${h(customLabel)}"><span>${h(customLabel)}</span>${button('clear-custom-filter','×','aria-label="Remove custom filter"')}</span>` : '';
-  let search = browsable ? `<form class="searchbox" role="search" id="search">${filterLabel?'<span class="search-chip">'+h(filterLabel)+'</span>':''}${customChip}<input type="search" name="query" aria-label="Search for records" placeholder="Search..." value="${h(ctx.query)}"><button aria-label="Search">${icon('f002')}</button></form>` : '';
+  const groupChip=ctx.group && isSeaJobList(ctx.model) ? `<span class="search-chip custom-filter-chip"><span>${h(ctx.group)}</span>${button('group','×','aria-label="Remove grouping" data-value=""')}</span>` : '';
+  let search = browsable ? `<form class="searchbox" role="search" id="search">${filterLabel?'<span class="search-chip">'+h(filterLabel)+'</span>':''}${customChip}${groupChip}<input type="search" name="query" aria-label="Search for records" placeholder="Search..." value="${h(ctx.query)}"><button aria-label="Search">${icon('f002')}</button></form>` : '';
   if(ctx.model==='repair_jobs') ({search,searchActions}=renderRepairJobToolbar(ctx,{button,dropdown,icon}));
   return `<section class="control"><div class="breadcrumb">${title}</div>${search}<div class="control-actions">${actions}</div><div class="search-actions">${searchActions}</div></section>`;
 }
@@ -294,6 +327,9 @@ function render() {
   const scroll = root.querySelector('.content');
   const key = [ctx.module.id,ctx.model,ctx.record?.id || (ctx.edit?'new':'list'),ctx.view].join('/');
   const pos = scroll?.dataset.key===key ? [scroll.scrollLeft,scroll.scrollTop] : [0,0];
+  const openColumns=scroll?.dataset.key===key ? scroll.querySelector('.optional-columns[open]') : null;
+  const focusedColumn=openColumns?.querySelector('input:focus')?.dataset.field;
+  const columnScroll=openColumns?.querySelector('.optional-column-menu').scrollTop;
   let content;
   if (ctx.loading) content = '<div class="loading">Loading…</div>';
   else if (ctx.error) content = `<div class="error" role="alert">${h(ctx.error)} ${button('retry','Reload')}</div>`;
@@ -308,8 +344,19 @@ function render() {
   root.querySelector('.workspace').scrollLeft=left;
   document.title = ctx.def.title+' · Cargo ERP';
   root.querySelector('.content').scrollTo(...pos);
+  const columnMenu=root.querySelector('.optional-columns');
+  if (openColumns && columnMenu) {
+    columnMenu.open=true;
+    columnMenu.querySelector('.optional-column-menu').scrollTop=columnScroll;
+    if (focusedColumn) [...columnMenu.querySelectorAll('input')].find(input=>input.dataset.field===focusedColumn)?.focus({preventScroll:true});
+  }
+  const groupForm=root.querySelector('.job-group-form');
+  if (groupForm) groupForm.onsubmit=event=>{
+    event.preventDefault();
+    return setJobGroup(groupForm.elements.field.value);
+  };
   const filterForm=root.querySelector('.custom-filter-form');
-  if (filterForm) bindCustomFilter(filterForm,ctx.def,conditions=>{
+  if (filterForm) bindCustomFilter(filterForm,ctx.def,ctx.model,conditions=>{
     Object.assign(ctx,{conditions,legacyFilter:null,page:1,selectedIds:[]});
     return refresh();
   });
@@ -324,6 +371,10 @@ function render() {
     file.addEventListener('change',()=>{edi.querySelector('output').textContent=file.files[0]?.name || '';});
     edi.showModal();
   }
+}
+function setJobGroup(group) {
+  Object.assign(ctx,{group,page:1,selectedIds:[]});
+  return refresh();
 }
 function closeMenus() {
   root.querySelectorAll('.dropdown.open').forEach(el => { el.classList.remove('open'); el.firstElementChild.setAttribute('aria-expanded','false'); });
@@ -412,7 +463,21 @@ async function action(name, el) {
     case 'preset': Object.assign(ctx,{preset:value,stateFilter:'',page:1,selectedIds:[]});return refresh();
     case 'clear-custom-filter': Object.assign(ctx,{conditions:[],legacyFilter:null,page:1,selectedIds:[]});return refresh();
     case 'archived': ctx.archived=!ctx.archived;ctx.page=1;ctx.selectedIds=[];return refresh();
-    case 'group': ctx.group=value;ctx.collapsedGroups=[];return render();
+    case 'group':
+      if (isSeaJobList(ctx.model)) return setJobGroup(value===ctx.group?'':value);
+      ctx.group=value;ctx.collapsedGroups=[];return render();
+    case 'job-group-toggle':
+      if (ctx.jobGroupPages.delete(value)) return render();
+      return loadJobGroup(value,1);
+    case 'job-group-page': return loadJobGroup(value,Number(el.dataset.page));
+    case 'job-column': {
+      const field=el.dataset.field;
+      if (!isSeaJobList(ctx.model) || !optionalJobColumns.includes(field)) return;
+      ctx.optionalColumns=ctx.optionalColumns.filter(column=>column!==field);
+      if (el.checked) ctx.optionalColumns.push(field);
+      localStorage.setItem(columnPreferenceKey(),JSON.stringify(ctx.optionalColumns));
+      return render();
+    }
     case 'view': ctx.view=value;return render();
     case 'previous': ctx.page=Math.max(ctx.page-1,1);return refresh();
     case 'next': ctx.page++;return refresh();
@@ -426,7 +491,7 @@ async function action(name, el) {
       if (!saved) return notify('No saved search for this screen.');
       const {query,stateFilter,group,view,archived,preset,conditions=[],searchField,contains,legacyFilter}=JSON.parse(saved);
       const legacy=legacyFilter || (searchField && contains ? {field:searchField,contains} : null);
-      Object.assign(ctx,{query,stateFilter,group,view,archived,preset,conditions:normalizeListFilters(ctx.def,conditions),legacyFilter:legacy,page:1,selectedIds:[]});
+      Object.assign(ctx,{query,stateFilter,group,view,archived,preset,conditions:normalizeListFilters(ctx.def,conditions,ctx.model),legacyFilter:legacy,page:1,selectedIds:[]});
       return refresh();
     }
     case 'import': return importCsv();
@@ -436,7 +501,7 @@ async function action(name, el) {
   }
 }
 root.addEventListener('click',async event=>{
-  if (event.target.closest('.custom-filter')) return;
+  if (event.target.closest('.custom-filter,.custom-group,.optional-columns')) return;
   const el=event.target.closest('[data-action]');
   if (event.target.closest('.sidebar nav a')) root.classList.remove('sidebar-visible');
   if (el?.dataset.action==='dropdown') {

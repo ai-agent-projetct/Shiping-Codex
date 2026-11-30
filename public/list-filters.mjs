@@ -1,4 +1,5 @@
 import { escape as h } from './logic.mjs';
+import { isSeaJobList, optionalJobColumns } from './job-lists.mjs';
 
 const presence = { set: 'is set', unset: 'is not set' };
 const operators = {
@@ -13,10 +14,11 @@ const maxConditions = 8;
 const maxText = 120;
 const unary = operator => Object.hasOwn(presence, operator);
 
-export function collectionFields(def) {
+export function collectionFields(def, model) {
   return [...new Set([
     ...(def.columns || []), ...(def.required || []), ...(def.sections || []).flatMap(section => section.fields || []),
-    ...Object.values(def.tabContent || {}).flatMap(tab => tab.fields || [])
+    ...Object.values(def.tabContent || {}).flatMap(tab => tab.fields || []),
+    ...(isSeaJobList(model) ? optionalJobColumns : [])
   ])].sort((a,b) => a.localeCompare(b));
 }
 
@@ -30,9 +32,9 @@ export function filterType(def, field) {
 const optionsFor = type => operators[type === 'datetime-local' ? 'date' : type];
 const hasDate = type => type === 'date' || type === 'datetime-local';
 
-export function normalizeListFilters(def, conditions) {
+export function normalizeListFilters(def, conditions, model) {
   if (!Array.isArray(conditions) || conditions.length > maxConditions) throw Error('Choose up to eight filter conditions.');
-  const fields = new Set(collectionFields(def));
+  const fields = new Set(collectionFields(def,model));
   return conditions.map(condition => {
     const { field, operator, value, end } = condition || {};
     const type = filterType(def, field);
@@ -77,8 +79,8 @@ function conditionRow(def, fields, { field=fields[0], operator=Object.keys(optio
   </fieldset>`;
 }
 
-export function renderCustomFilter(def, conditions) {
-  const fields = collectionFields(def);
+export function renderCustomFilter(def, conditions, model) {
+  const fields = collectionFields(def,model);
   if (!fields.length) return '';
   const rows = conditions.length ? conditions : [undefined];
   return `<details class="custom-filter"><summary>Add Custom Filter</summary><form class="custom-filter-form">
@@ -88,7 +90,7 @@ export function renderCustomFilter(def, conditions) {
   </form></details>`;
 }
 
-export function bindCustomFilter(form, def, onApply) {
+export function bindCustomFilter(form, def, model, onApply) {
   const conditions = form.querySelector('.filter-conditions');
   const add = form.querySelector('.filter-add');
   const updateButtons = () => {
@@ -97,7 +99,7 @@ export function bindCustomFilter(form, def, onApply) {
   };
   updateButtons();
   add.onclick = () => {
-    conditions.insertAdjacentHTML('beforeend', conditionRow(def,collectionFields(def)));
+    conditions.insertAdjacentHTML('beforeend', conditionRow(def,collectionFields(def,model)));
     conditions.lastElementChild.querySelector('select').focus();
     updateButtons();
   };
@@ -122,7 +124,7 @@ export function bindCustomFilter(form, def, onApply) {
       const rows = Array.from(conditions.children, row => Object.fromEntries(
         Array.from(row.querySelectorAll('select,input'), input => [input.name,input.value])
       ));
-      onApply(normalizeListFilters(def,rows));
+      onApply(normalizeListFilters(def,rows,model));
     } catch (error) {
       alert.textContent = error.message;
       alert.hidden = false;

@@ -2,6 +2,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderCollection, collectionAction } from '../public/views.mjs';
 
+test('job group rows start collapsed and preserve optional columns when opened', () => {
+  const ctx={
+    model:'export_jobs',def:{view:'list',columns:['Job ID','State']},group:'State',records:[],
+    optionalColumns:['Voyage Number'],jobGroups:[{value:'Created',count:2}],jobGroupPages:new Map()
+  };
+  const collapsed=renderCollection(ctx);
+  assert.match(collapsed,/aria-expanded="false"[^>]*>.*Created \(2\)/);
+  assert.match(collapsed,/aria-label="Sort by Voyage Number"/);
+  assert.doesNotMatch(collapsed,/Next group page/);
+
+  ctx.jobGroupPages.set('Created',{total:2,page:1,limit:1,records:[
+    {id:9,number:'DEMO JOB',model:'export_jobs',state:'Created',values:{'Voyage No':'001'}}
+  ]});
+  const expanded=renderCollection(ctx);
+  assert.match(expanded,/aria-expanded="true"/);
+  assert.match(expanded,/aria-label="Next group page"/);
+  assert.match(expanded,/<td>001<\/td>/);
+});
+
 test('inline list edits persist booleans and supply the record version', async () => {
   let saved, refreshed=false;
   const ctx = {

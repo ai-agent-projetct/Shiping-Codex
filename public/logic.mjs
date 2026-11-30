@@ -1,3 +1,5 @@
+import { isSeaJobList, jobFieldKeys } from './job-lists.mjs';
+
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const money = value => Number(value || 0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 export function recordValue(record, field) {
@@ -8,6 +10,9 @@ export function recordValue(record, field) {
   if (field==='Shipment Date') return record.values['Shipment Date'] || record.values['Job Date'] || '';
   if (field==='Date' && record.model==='journal_entries') return record.values['Accounting Date'] || '';
   if (['Invoice Currency','Bill Currency','Credit Note Currency','Refund Currency'].includes(field)) return record.values[field] || record.values.Currency || '';
+  if (isSeaJobList(record.model)) {
+    return jobFieldKeys(field).map(key=>record.values[key]).find(value=>value!=null && value!=='') ?? '';
+  }
   return record.values[field] ?? '';
 }
 export function parseCsv(text,{delimiter=',',qualifier='"',header=true}={}) {

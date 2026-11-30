@@ -771,6 +771,14 @@ export function createApp(options={}) {
       if (!id && req.method==='GET') {
         const page=Math.max(1,Math.min(100000,parseInt(url.searchParams.get('page'))||1)), limit=Math.max(1,Math.min(200,parseInt(url.searchParams.get('limit'))||80));
         const filter=collectionQuery(model,def,url.searchParams,user,principalOnly);
+        if (filter.group) {
+          const {expression,params}=filter.group;
+          const from=`FROM records WHERE ${filter.where}`;
+          const total=db.prepare(`SELECT count(DISTINCT ${expression}) AS n ${from}`).get(...params,...filter.args).n;
+          const groups=db.prepare(`SELECT ${expression} AS value, count(*) AS count ${from} GROUP BY 1 ORDER BY 1 COLLATE NOCASE, 1 LIMIT ? OFFSET ?`)
+            .all(...params,...filter.args,limit,(page-1)*limit);
+          send(200,{records:[],groups,total,page,limit});return;
+        }
         const total=db.prepare(`SELECT count(*) AS n FROM records WHERE ${filter.where}`).get(...filter.args).n;
         const records=db.prepare(`SELECT * FROM records WHERE ${filter.where} ORDER BY ${filter.order} LIMIT ? OFFSET ?`).all(...filter.args,...filter.orderArgs,limit,(page-1)*limit).map(recordFromRow).map(invoiceBalance);
         send(200,{records,total,page,limit});return;

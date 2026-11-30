@@ -3,6 +3,7 @@ import { isReportModel, renderFinancialReport, financialReportAction } from './r
 import { isOperationReportModel, renderOperationReport, operationReportAction } from './operation-reports.mjs';
 import { renderDiscussCommunication, communicationAction } from './communication.mjs';
 import { bankStatementAction } from './bank-statements.mjs';
+import { isSeaJobList, optionalJobColumns } from './job-lists.mjs';
 
 const icon = hex => `<i class="fa" aria-hidden="true">&#x${hex};</i>`;
 const action = (name, text, attrs = '') => `<button type="button" data-action="${esc(name)}" ${attrs}>${text}</button>`;
@@ -22,18 +23,31 @@ function displayValue(record, field) {
 }
 
 function sortedRecords(ctx) {
-  if (!ctx.sortField) return ctx.records || [];
+  if (!ctx.sortField || isSeaJobList(ctx.model)) return ctx.records || [];
   const field = ctx.sortField;
   const direction = ctx.sortDirection === 'desc' ? -1 : 1;
   return [...ctx.records].sort((a, b) => String(value(a, field)).localeCompare(String(value(b, field)), undefined, { numeric: true, sensitivity: 'base' }) * direction);
 }
 
-function renderTable(ctx, records = sortedRecords(ctx)) {
-  const columns = ctx.def.columns?.length ? ctx.def.columns : ['Number'];
+function renderTable(ctx, records = sortedRecords(ctx), groups) {
+  const jobList=isSeaJobList(ctx.model);
+  const defaults=ctx.def.columns?.length ? ctx.def.columns : ['Number'];
+  const columns=jobList ? [...defaults,...optionalJobColumns.filter(field=>ctx.optionalColumns?.includes(field) && !defaults.includes(field))] : defaults;
+  const visible=groups ? groups.flatMap(group=>ctx.jobGroupPages?.get(group.value)?.records || []) : records;
   const selected = new Set(ctx.selectedIds || []);
   const header = columns.map(field => `<th scope="col"><button class="link" data-action="collection-sort" data-field="${esc(field)}" aria-label="Sort by ${esc(field)}">${esc(field)} ${ctx.sortField === field ? icon(ctx.sortDirection === 'desc' ? 'f0dd' : 'f0de') : ''}</button></th>`).join('');
-  const rows = records.map(record => `<tr data-action="record" data-id="${record.id}"><td><input type="checkbox" aria-label="Select ${esc(record.number)}" data-action="collection-select" data-id="${record.id}" ${selected.has(record.id) ? 'checked' : ''}></td>${columns.map((field, i) => `<td>${i === 0 ? recordLink(record, value(record, field) || record.number) : displayValue(record, field)}</td>`).join('')}</tr>`).join('');
-  return `<table class="record-table"><thead><tr><th scope="col"><input type="checkbox" aria-label="Select all displayed records" data-action="collection-select-all" ${records.length && records.every(r => selected.has(r.id)) ? 'checked' : ''}></th>${header}</tr></thead><tbody>${rows}</tbody></table>`;
+  const chooser=jobList ? `<th class="job-column-settings" scope="col"><details class="optional-columns"><summary aria-label="Optional columns" title="Optional columns">${icon('f142')}</summary><div class="optional-column-menu">${optionalJobColumns.map(field=>`<label><input type="checkbox" data-action="job-column" data-field="${esc(field)}" ${columns.includes(field)?'checked':''}>${esc(field)}</label>`).join('')}</div></details></th>` : '';
+  const rows = list => list.map(record => `<tr data-action="record" data-id="${record.id}"><td><input type="checkbox" aria-label="Select ${esc(record.number)}" data-action="collection-select" data-id="${record.id}" ${selected.has(record.id) ? 'checked' : ''}></td>${columns.map((field, i) => `<td>${i === 0 ? recordLink(record, value(record, field) || record.number) : displayValue(record, field)}</td>`).join('')}${jobList?'<td></td>':''}</tr>`).join('');
+  const emptyRow=jobList ? `<tbody><tr><td colspan="${columns.length+2}">No records available</td></tr></tbody>` : '';
+  const body=groups ? groups.map(group=>{
+    const page=ctx.jobGroupPages?.get(group.value);
+    const attrs=`data-value="${esc(group.value)}"`;
+    const settings=`class="job-group-toggle" aria-expanded="${Boolean(page)}" ${attrs}`;
+    const index=page ? `${(page.page-1)*page.limit+1}–${Math.min(page.page*page.limit,page.total)} / ${page.total}` : '';
+    const pager=page && page.total>page.limit ? `<span class="job-group-pager">${index}${action('job-group-page',icon('f053'),`${attrs} data-page="${page.page-1}" aria-label="Previous group page" ${page.page===1?'disabled':''}`)}${action('job-group-page',icon('f054'),`${attrs} data-page="${page.page+1}" aria-label="Next group page" ${page.page*page.limit>=page.total?'disabled':''}`)}</span>` : '';
+    return `<tbody><tr class="job-group"><th colspan="${columns.length+2}" scope="rowgroup">${action('job-group-toggle',icon(page?'f0d7':'f0da')+' '+esc(group.value || 'Undefined')+` (${group.count})`,settings)}${pager}</th></tr>${page?rows(page.records):''}</tbody>`;
+  }).join('') : `<tbody>${rows(records)}</tbody>`;
+  return `<table class="record-table"><thead><tr><th scope="col"><input type="checkbox" aria-label="Select all displayed records" data-action="collection-select-all" ${visible.length && visible.every(r => selected.has(r.id)) ? 'checked' : ''}></th>${header}${chooser}</tr></thead>${(groups?.length ?? records.length) ? body : emptyRow}</table>`;
 }
 
 function groupRecords(ctx) {
@@ -50,6 +64,7 @@ function groupRecords(ctx) {
 
 function renderList(ctx) {
   if (ctx.def.inlineEdit) return renderInlineList(ctx);
+  if (isSeaJobList(ctx.model)) return renderTable(ctx,sortedRecords(ctx),ctx.jobGroups);
   if (!ctx.records?.length) return empty();
   if (!ctx.group) return renderTable(ctx);
   const groups = groupRecords(ctx);
