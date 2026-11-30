@@ -96,6 +96,20 @@ input[type=checkbox] { accent-color: var(--blue); }
 .searchbox > button { border: 0; min-height: 27px; padding: 0 5px; }
 .searchbox > button .fa { position: static; color: #111; }
 .search-chip { align-self: center; background: #e9ecef; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.custom-filter-chip { display: inline-flex; align-items: center; flex-shrink: 0; padding-left: 5px; }
+.custom-filter-chip span { overflow: hidden; text-overflow: ellipsis; }
+.custom-filter-chip button { background: none; border: 0; min-height: 24px; padding: 0 6px; }
+.custom-filter summary { cursor: pointer; padding: 7px 18px; }
+.custom-filter summary:hover { background: #e9ecef; }
+.custom-filter-form { width: min(310px, 76vw); padding: 4px 12px 8px; }
+.filter-condition { min-width: 0; margin: 0; padding: 0; border: 0; }
+.filter-condition label { display: grid; gap: 3px; margin: 4px 0; }
+.filter-condition:first-child .filter-or { display: none; }
+.filter-or { display: block; margin-top: 6px; font-weight: bold; }
+.filter-buttons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.filter-buttons button, .filter-condition .filter-remove { width: auto; padding: 4px 8px; }
+.filter-buttons .primary { background: #007bff; color: white; }
+.filter-buttons .primary:hover { background: #0069d9; }
 .control-actions { grid-column: 1; grid-row: 2; gap: 3px; }
 .search-actions { grid-column: 2; grid-row: 2; }
 .search-actions > .dropdown > button { border: 1px solid #eee; background: #f8f9fa; padding: 4px 8px; }

@@ -13,6 +13,7 @@ import { isOperationReportModel, loadOperationReport, renderRepairJobToolbar } f
 import { loadDiscuss, loadRecordCommunication, loadCommunicationSummary, communicationAction } from './communication.mjs';
 import { documentChoices, renderShippingDocument } from './shipping-documents.mjs';
 import { renderChargeAssignment, chargeAssignmentAction } from './charge-assignment.mjs';
+import { bindCustomFilter, describeListFilters, normalizeListFilters, renderCustomFilter } from './list-filters.mjs';
 
 const root = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
@@ -151,7 +152,13 @@ function isForm() { return Boolean(ctx.record || ctx.edit); }
 function recordsPath() { return '/api/records/' + ctx.model; }
 function currentPath() { return recordsPath() + '/' + ctx.record.id; }
 function searchParams() {
-  return new URLSearchParams({q:ctx.query,state:ctx.stateFilter,archived:ctx.archived?'1':'0',sort:ctx.sortField || '',direction:ctx.sortDirection || '',preset:ctx.preset || '',field:ctx.searchField || '',contains:ctx.contains || ''});
+  const params=new URLSearchParams({q:ctx.query,state:ctx.stateFilter,archived:ctx.archived?'1':'0',sort:ctx.sortField || '',direction:ctx.sortDirection || '',preset:ctx.preset || ''});
+  if (ctx.conditions.length) params.set('conditions',JSON.stringify(ctx.conditions));
+  if (ctx.legacyFilter) {
+    params.set('field',ctx.legacyFilter.field);
+    params.set('contains',ctx.legacyFilter.contains);
+  }
+  return params;
 }
 const referenceData=()=>api('/api/references');
 async function loadRoute() {
@@ -163,7 +170,7 @@ async function loadRoute() {
   const {module,model,id} = readRoute();
   if(model==='edi' && priorHash!==currentHash) ctx.ediReturnHash=priorHash.startsWith('#/operations/') ? priorHash : '';
   if (ctx.model !== model) Object.assign(ctx, {
-    page:1, query:'', stateFilter:'', archived:false, group:'', sortField:'', sortDirection:'asc',preset:'',searchField:'',contains:'',
+    page:1, query:'', stateFilter:'', archived:false, group:'', sortField:'', sortDirection:'asc',preset:'',conditions:[],legacyFilter:null,
     selectedIds:[], collapsedGroups:[], inlineEdit:null, reportPage:1, operationPage:1, chargePreview:null,
     bankPreview:null,bankMatched:false,bankPage:1,bankMatch:null,bankImportResult:null,documentPreview:null,documentImportResult:null,adminQuery:'',view:ctx.catalog.models[model].view || 'list',calendarMode:'Week'
   });
@@ -261,7 +268,13 @@ function control() {
     const exportParams=searchParams();
     if(ctx.selectedIds?.length)exportParams.set('ids',ctx.selectedIds.join(','));
     actions = (def.readOnly||def.workflowOnly?'':button('new','Create','class="primary"'))+`<a class="export-btn" href="${recordsPath()}/export?${h(exportParams)}" aria-label="Export records" title="Export records">${icon('f019')} ${ctx.selectedIds?.length?h(ctx.selectedIds.length)+' selected':''}</a>`;
-    const filters = [actionValue('filter','All records','',!ctx.stateFilter && !ctx.archived && !ctx.preset && !ctx.searchField),...(def.filters||[]).filter(f=>!def.states?.includes(f)).map(s=>actionValue('preset',s,s,s===ctx.preset)),...(def.states||[]).map(s=>actionValue('filter',s,s,s===ctx.stateFilter)),button('archived',(ctx.archived?'✓ ':'')+'Archived'),button('custom-filter','Add Custom Filter')];
+    const filters = [
+      renderCustomFilter(def,ctx.conditions),
+      actionValue('filter','All records','',!ctx.stateFilter && !ctx.archived && !ctx.preset && !ctx.conditions.length && !ctx.legacyFilter),
+      ...(def.filters||[]).filter(f=>!def.states?.includes(f)).map(s=>actionValue('preset',s,s,s===ctx.preset)),
+      ...(def.states||[]).map(s=>actionValue('filter',s,s,s===ctx.stateFilter)),
+      button('archived',(ctx.archived?'✓ ':'')+'Archived')
+    ];
     const groups = ['None',...(def.groupBy || [...(def.states?.length?['State']:[]),...(def.columns || []).slice(0,3)])];
     searchActions = dropdown(icon('f0b0')+' Filters',filters.join(''))+
       dropdown(icon('f03a')+' Group By',[...new Set(groups)].map(g=>actionValue('group',g,g==='None'?'':g,ctx.group===g)).join(''))+
@@ -269,8 +282,10 @@ function control() {
       `<div class="pager"><span>${ctx.total ? ((ctx.page-1)*80+1)+'–'+Math.min(ctx.page*80,ctx.total) : '0'} / ${ctx.total || 0}</span>${button('previous',icon('f053'),`aria-label="Previous page" ${ctx.page<=1?'disabled':''}`)}${button('next',icon('f054'),`aria-label="Next page" ${ctx.page*80>=ctx.total?'disabled':''}`)}</div>`;
     if (['kanban','calendar'].includes(def.view)) searchActions += [def.view,'list'].map(v=>button('view',icon(v==='kanban'?'f009':v==='calendar'?'f073':'f03a'),`class="viewbtn ${ctx.view===v?'active':''}" title="${v}" aria-label="${v} view" data-value="${v}"`)).join('');
   }
-  const filterLabel=ctx.stateFilter || ctx.preset || (ctx.searchField ? ctx.searchField+' contains '+ctx.contains : '');
-  let search = browsable ? `<form class="searchbox" role="search" id="search">${filterLabel?'<span class="search-chip">'+h(filterLabel)+'</span>':''}<input type="search" name="query" aria-label="Search for records" placeholder="Search..." value="${h(ctx.query)}"><button aria-label="Search">${icon('f002')}</button></form>` : '';
+  const filterLabel=ctx.stateFilter || ctx.preset;
+  const customLabel=ctx.legacyFilter ? ctx.legacyFilter.field+' contains '+ctx.legacyFilter.contains : describeListFilters(def,ctx.conditions);
+  const customChip=customLabel ? `<span class="search-chip custom-filter-chip" title="${h(customLabel)}"><span>${h(customLabel)}</span>${button('clear-custom-filter','×','aria-label="Remove custom filter"')}</span>` : '';
+  let search = browsable ? `<form class="searchbox" role="search" id="search">${filterLabel?'<span class="search-chip">'+h(filterLabel)+'</span>':''}${customChip}<input type="search" name="query" aria-label="Search for records" placeholder="Search..." value="${h(ctx.query)}"><button aria-label="Search">${icon('f002')}</button></form>` : '';
   if(ctx.model==='repair_jobs') ({search,searchActions}=renderRepairJobToolbar(ctx,{button,dropdown,icon}));
   return `<section class="control"><div class="breadcrumb">${title}</div>${search}<div class="control-actions">${actions}</div><div class="search-actions">${searchActions}</div></section>`;
 }
@@ -293,6 +308,11 @@ function render() {
   root.querySelector('.workspace').scrollLeft=left;
   document.title = ctx.def.title+' · Cargo ERP';
   root.querySelector('.content').scrollTo(...pos);
+  const filterForm=root.querySelector('.custom-filter-form');
+  if (filterForm) bindCustomFilter(filterForm,ctx.def,conditions=>{
+    Object.assign(ctx,{conditions,legacyFilter:null,page:1,selectedIds:[]});
+    return refresh();
+  });
   if(ctx.model==='report_invoice_analysis')drawInvoiceCharts(root,ctx.report,ctx.invoiceChart);
   const edi=root.querySelector('.edi-dialog');
   if(edi){
@@ -385,28 +405,29 @@ async function action(name, el) {
       const job=await api(currentPath()+'/convert','POST',{version:ctx.record.version});
       return navigate('export_jobs',job.id);
     }
-    case 'filter': Object.assign(ctx,{stateFilter:value,archived:false,preset:'',searchField:'',contains:'',page:1,selectedIds:[]});return refresh();
+    case 'filter':
+      Object.assign(ctx,{stateFilter:value,archived:false,preset:'',page:1,selectedIds:[]});
+      if (!value) Object.assign(ctx,{conditions:[],legacyFilter:null});
+      return refresh();
     case 'preset': Object.assign(ctx,{preset:value,stateFilter:'',page:1,selectedIds:[]});return refresh();
-    case 'custom-filter': {
-      const fields=[...new Set([...ctx.def.columns,...ctx.def.sections.flatMap(s=>s.fields)])];
-      return modal('Add Custom Filter',`<label for="which-field">Field</label><select id="which-field" name="field">${fields.map(f=>'<option>'+h(f)+'</option>').join('')}</select><label for="contains">Contains</label><input id="contains" name="contains" required>`,async form=>{
-        Object.assign(ctx,{searchField:form.elements.field.value,contains:form.elements.contains.value,page:1,selectedIds:[]});await refresh();
-      },'Apply');
-    }
+    case 'clear-custom-filter': Object.assign(ctx,{conditions:[],legacyFilter:null,page:1,selectedIds:[]});return refresh();
     case 'archived': ctx.archived=!ctx.archived;ctx.page=1;ctx.selectedIds=[];return refresh();
     case 'group': ctx.group=value;ctx.collapsedGroups=[];return render();
     case 'view': ctx.view=value;return render();
     case 'previous': ctx.page=Math.max(ctx.page-1,1);return refresh();
     case 'next': ctx.page++;return refresh();
     case 'save-search': {
-      const {query,stateFilter,group,view,archived,preset,searchField,contains}=ctx;
-      localStorage.setItem('search:'+ctx.model,JSON.stringify({query,stateFilter,group,view,archived,preset,searchField,contains}));
+      const {query,stateFilter,group,view,archived,preset,conditions,legacyFilter}=ctx;
+      localStorage.setItem('search:'+ctx.model,JSON.stringify({query,stateFilter,group,view,archived,preset,conditions,legacyFilter}));
       return notify('Search saved.');
     }
     case 'load-search': {
       const saved=localStorage.getItem('search:'+ctx.model);
       if (!saved) return notify('No saved search for this screen.');
-      Object.assign(ctx,JSON.parse(saved),{page:1});return refresh();
+      const {query,stateFilter,group,view,archived,preset,conditions=[],searchField,contains,legacyFilter}=JSON.parse(saved);
+      const legacy=legacyFilter || (searchField && contains ? {field:searchField,contains} : null);
+      Object.assign(ctx,{query,stateFilter,group,view,archived,preset,conditions:normalizeListFilters(ctx.def,conditions),legacyFilter:legacy,page:1,selectedIds:[]});
+      return refresh();
     }
     case 'import': return importCsv();
     case 'retry': return refresh();
@@ -415,6 +436,7 @@ async function action(name, el) {
   }
 }
 root.addEventListener('click',async event=>{
+  if (event.target.closest('.custom-filter')) return;
   const el=event.target.closest('[data-action]');
   if (event.target.closest('.sidebar nav a')) root.classList.remove('sidebar-visible');
   if (el?.dataset.action==='dropdown') {

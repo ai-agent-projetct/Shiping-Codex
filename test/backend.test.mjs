@@ -21,7 +21,7 @@ test('authenticated records, transitions, audit, imports and accounting work tog
   const directory=mkdtempSync(join(tmpdir(),'cargo-backend-'));
   const catalog={models:{
     bookings:{title:'Pre Booking',prefix:'PB',states:['Draft','CRO Generated','Approved','Cancelled'],required:['Customer'],columns:['Customer'],transitions:{Draft:['CRO Generated','Cancelled'],'CRO Generated':['Approved']}},
-    export_jobs:{title:'Export Job',prefix:'SEA-E-FCL',states:['Created'],required:['Customer'],columns:['Customer']},
+    export_jobs:{title:'Export Job',prefix:'SEA-E-FCL',states:['Created','Cancelled'],required:['Customer'],columns:['Customer','Shipment Date','State','House BL No']},
     invoices:{title:'Invoices',prefix:'INV',states:['Draft','Posted'],required:[],columns:['Customer','Total'],transitions:{Draft:['Posted']}},
     uninspected:{title:'Uninspected',coverage:'menu-only',states:[],required:[]}
   }};
@@ -83,6 +83,28 @@ test('authenticated records, transitions, audit, imports and accounting work tog
       const repeated=await request(`/api/records/bookings/${booking.id}/convert`,'POST',{version:booking.version});
       assert.equal(repeated.status,200);assert.equal(repeated.data.id,converted.data.id);
       assert.equal((await request('/api/records/export_jobs')).data.total,1);
+    });
+    await t.test('custom conditions combine with OR and constrain the list and export',async()=>{
+      const jobs='/api/records/export_jobs';
+      const url=(conditions, suffix='', filters={})=>jobs+suffix+'?'+new URLSearchParams({...filters,conditions:JSON.stringify(conditions)});
+      const notFound={field:'Customer',operator:'contains',value:'%'};
+      const created={field:'State',operator:'eq',value:'Created'};
+      const date={field:'Shipment Date',operator:'between',value:'2026-11-23',end:'2026-11-24'};
+
+      assert.equal((await request(url([notFound]))).data.total,0);
+      const matched=await request(url([notFound,created,date]));
+      assert.equal(matched.data.total,1);
+      assert.match((await request(url([notFound,created,date],'/export'))).data,new RegExp(matched.data.records[0].number));
+      assert.equal((await request(url([notFound,created], '', {state:'Cancelled'}))).data.total,0);
+      assert.equal((await request(url([date]))).data.total,1);
+      assert.equal((await request(url([{...date,value:'2026-11-24'}]))).data.total,0);
+      assert.equal((await request(url([{...date,end:'2026-11-22'}]))).status,422);
+      assert.equal((await request(url([{field:'House BL No',operator:'unset'}]))).data.total,1);
+      assert.equal((await request(url([{field:'Customer',operator:'excludes',value:'Demo'}]))).data.total,0);
+      assert.equal((await request(url([{field:'Customer',operator:'eq',value:'demo customer'}]))).data.total,1);
+      assert.equal((await request(url([{field:'Unlisted',operator:'eq',value:'x'}]))).status,422);
+      assert.equal((await request(url([{...created,operator:'contains'}]))).status,422);
+      assert.equal((await request(jobs+'?field=Shipment+Date&contains=2026-11')).data.total,1);
     });
     await t.test('notes and status changes have an audit trail',async()=>{
       assert.equal((await request(`/api/records/bookings/${booking.id}/note`,'POST',{body:'Inspect container before release'})).status,201);
