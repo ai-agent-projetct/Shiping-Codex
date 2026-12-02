@@ -35,7 +35,7 @@ export function assignmentFilters(input) {
   return {shipment,model:jobsByShipment[shipment],vessel,voyage,kind,tariffId,jobNumber};
 }
 
-function tariffInput(job,shipment) {
+export function jobTariffInput(job,shipment) {
   const v=job.values, lines=v.lines || {};
   const jobContainers=lines['Container Detail'];
   const tariffLines={...lines};
@@ -46,7 +46,7 @@ function tariffInput(job,shipment) {
   return {
     ...v,
     Date:v['Job Date'] || v['Shipment Date'] || v.Date,
-    'Shipment Type':v['Shipment Type'] || shipment,
+    'Shipment Type':v['Shipment Type'] || shipment || (job.model==='export_jobs'?'Export':'Import'),
     'Origin Port':v['Port Of Loading'] || v['Origin Port'],
     'Destination Port':v['Port Of Discharge'] || v['Destination Port'],
     lines:tariffLines
@@ -67,7 +67,7 @@ export function previewChargeAssignment(records,tariff,filters) {
   return eligible.map(job=>{
     const preview={id:job.id,version:job.version,number:job.number,state:job.state,hbl:job.values['House BL No']||'',date:job.values['Job Date']||job.values['Shipment Date']||'',matches:[],excluded:[]};
     try {
-      const pricing=matchTariffs([tariff],tariffInput(job,filters.shipment),filters.kind);
+      const pricing=matchTariffs([tariff],jobTariffInput(job,filters.shipment),filters.kind);
       // A tariff can contain overlapping charge definitions. Require a single result
       // for each charge group before accepting the row as part of a batch.
       const frequencies=new Map();
@@ -88,7 +88,7 @@ export function assignJobCharges(job,tariff,filters,selection) {
   if(!row || job.version!==selection.version)fail('One of the selected jobs changed. Get jobs again.',409);
   const keys=new Set(row.matches.map(rate=>rate.key));
   if(!Array.isArray(selection.rates) || !selection.rates.length || selection.rates.length>500 || selection.rates.some(key=>!keys.has(key)))fail('A selected rate changed or no longer applies. Get jobs again.',409);
-  const result=applyTariffs([tariff],tariffInput(job,filters.shipment),filters.kind,selection.rates);
+  const result=applyTariffs([tariff],jobTariffInput(job,filters.shipment),filters.kind,selection.rates);
   return {
     count:result.applied.length,
     values:{...job.values,Currency:result.values.Currency,lines:{...job.values.lines,Charges:result.values.lines.Charges}}

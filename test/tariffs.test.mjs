@@ -117,3 +117,53 @@ test('bulk job assignment previews supported charges and applies the batch atomi
     assert.equal((await api('/api/charge-assignment/preview',{...filters,principal:true})).status,422);
   } finally {await app.close();}
 });
+
+test('job charge screens preserve the opposite side and save checked tariff rates',async()=>{
+  const catalog=JSON.parse(readFileSync(new URL('../public/catalog.json',import.meta.url),'utf8'));
+  const app=createApp({dbPath:':memory:',catalog,adminPassword:'local-tariff-test'});
+  await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
+  const base=`http://127.0.0.1:${app.server.address().port}`;
+  try {
+    const login=await fetch(base+'/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'admin@cargo.local',password:'local-tariff-test'})});
+    const headers={cookie:login.headers.get('set-cookie').split(';')[0],'x-csrf-token':(await login.json()).csrf,'content-type':'application/json'};
+    async function request(path,method='GET',body) {
+      const response=await fetch(base+path,{headers,method,body:JSON.stringify(body)});
+      return {status:response.status,data:await response.json()};
+    }
+    const values={...booking(),'Port Of Loading':'PKKHI','Port Of Discharge':'AEJEA','Job Date':'2026-11-23'};
+    const created=await request('/api/records/export_jobs','POST',{values});
+    assert.equal(created.status,201,JSON.stringify(created.data));
+    const root=`/api/job-charges/export_jobs/${created.data.id}`;
+    const revenue=await request(root+'/revenue');
+    assert.equal(revenue.data.rows[0].values.Amount,9);
+    const fields={'Charge Details':'Handling','Charge Description':'Manual handling',Customer:'Synthetic Customer','PP/CC':'PPX','Measurement Basis':'Per Shipment','No of Units':2,Currency:'PKR','Rate per Unit':19.25};
+    const saved=await request(root+'/revenue','PUT',{index:0,version:created.data.version,fields});
+    assert.equal(saved.status,200,JSON.stringify(saved.data));
+    assert.equal(saved.data.rows[0].values['Amount(Home Currency)'],38.5);
+    assert.equal(saved.data.record.values['Estimated Total Cost'],7);
+    assert.equal(saved.data.record.values['Estimated Total Revenue'],38.5);
+    assert.equal((await request(root+'/cost','PUT',{index:null,version:created.data.version,fields})).status,409);
+    assert.equal((await request(root+'/revenue','PUT',{index:null,version:saved.data.record.version,fields:{...fields,Currency:'USD'}})).status,422);
+
+    const {data:tariff}=await request('/api/records/charges_tariff','POST',{values:card().values});
+    assert.equal((await request(`/api/records/charges_tariff/${tariff.id}/transition`,'POST',{version:tariff.version,state:'Approved'})).status,200);
+    const fetched=await request(root+'/cost/tariff');
+    assert.equal(fetched.status,200,JSON.stringify(fetched.data));
+    assert.equal(fetched.data.matches[0].rate,10.25);
+    const selection=[fetched.data.matches[0].key];
+    const applied=await request(root+'/cost/tariff','PUT',{version:fetched.data.version,selection});
+    assert.equal(applied.status,200,JSON.stringify(applied.data));
+    assert.deepEqual(applied.data.rows.map(row=>row.values.Amount),[7,20.5]);
+    assert.equal(applied.data.record.values['Estimated Total Revenue'],38.5);
+    const repeated=await request(root+'/cost/tariff','PUT',{version:applied.data.record.version,selection});
+    assert.equal(repeated.data.record.version,applied.data.record.version);
+
+    const imported=await request('/api/records/import_jobs','POST',{values:{...values,Responsible:'Synthetic User','Shipment Type':'[IMP] Import'}});
+    assert.equal(imported.status,201,JSON.stringify(imported.data));
+    const importCost=await request(`/api/job-charges/import_jobs/${imported.data.id}/cost`,'PUT',
+      {index:null,version:imported.data.version,fields:{...fields,Vendor:'Synthetic Vendor'}});
+    assert.equal(importCost.status,200,JSON.stringify(importCost.data));
+    assert.equal(importCost.data.rows.at(-1).values.Vendor,'Synthetic Vendor');
+    assert.equal(importCost.data.record.values['Estimated Total Revenue'],9);
+  } finally {await app.close();}
+});

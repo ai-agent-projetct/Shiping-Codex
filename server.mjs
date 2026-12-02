@@ -6,7 +6,9 @@ import { randomBytes, scryptSync, timingSafeEqual, createHash } from 'node:crypt
 import { openDatabase, transaction, recordFromRow } from './db.mjs';
 import { financeSpecs, isFinancialModel, isPaymentModel, isDocumentModel, currencyOf } from './public/finance.mjs';
 import { validateTariff, matchTariffs, applyTariffs } from './tariffs.mjs';
-import { chargeAssignmentOptions,assignmentFilters,previewChargeAssignment,assignJobCharges } from './charge-assignment.mjs';
+import { chargeAssignmentOptions,assignmentFilters,previewChargeAssignment,assignJobCharges,jobTariffInput } from './charge-assignment.mjs';
+import { isBilledJobCharge,jobChargesLocked,jobChargeSheet,saveManualJobCharge } from './job-charges.mjs';
+import { jobChargeSides } from './public/job-charge-spec.mjs';
 import { validateAccount,resolvePostingAccount } from './accounting-accounts.mjs';
 import { buildFinancialReport, financialReportCsv, journalType } from './financial-reports.mjs';
 import { activateUser, administrationAction, availableCatalog, installAdministration, protectAdministration } from './workspace-admin.mjs';
@@ -626,6 +628,47 @@ export function createApp(options={}) {
         if(path.endsWith('/match'))send(200,matchTariffs(tariffs,values,body.kind));
         else {const result=applyTariffs(tariffs,values,body.kind,body.selection);result.values=calculate(result.values);send(200,result);}
         return;
+      }
+      const jobCharge=path.match(/^\/api\/job-charges\/(export_jobs|import_jobs)\/(\d+)\/(revenue|cost)(\/tariff)?$/);
+      if (jobCharge) {
+        const [,model,id,side,tariff]=jobCharge;
+        const spec=jobChargeSides[side],definition=modelDefinition(model);
+        const record=find(model,Number(id));
+        const editable=['admin','operator'].includes(user.role) && !definition.readOnly && !jobChargesLocked(record);
+        const snapshot=job=>({record:job,...jobChargeSheet(job,side),editable});
+        if (req.method==='GET' && !tariff) {send(200,snapshot(record));return;}
+        if (!editable) fail(403,'This job’s charges are read-only.');
+        requireImplemented(definition);
+        const approved=()=>db.prepare("SELECT * FROM records WHERE model='charges_tariff' AND state='Approved' AND archived=0 ORDER BY id").all().map(recordFromRow);
+        if (tariff) requireImplemented(modelDefinition('charges_tariff'));
+        if (req.method==='GET' && tariff) {
+          send(200,{...matchTariffs(approved(),jobTariffInput(record),spec.tariff),version:record.version});return;
+        }
+        if (req.method!=='PUT') fail(405,'Method not allowed.');
+        const body=await readBody(req);
+        const updated=transaction(db,()=>{
+          const current=find(model,Number(id));
+          checkVersion(current,body.version);
+          if(jobChargesLocked(current)) fail(409,'This job’s charges are read-only.');
+          let values;
+          if (tariff) {
+            const result=applyTariffs(approved(),jobTariffInput(current),spec.tariff,body.selection);
+            const prior=current.values.lines?.Charges || [];
+            const priced=result.values.lines.Charges;
+            if(prior.some((row,i)=>isBilledJobCharge(row) && JSON.stringify(row)!==JSON.stringify(priced[i]))) {
+              fail(422,'A selected tariff would change an existing billed charge.');
+            }
+            values={...current.values,Currency:result.values.Currency,lines:{...current.values.lines,Charges:result.values.lines.Charges}};
+          } else {
+            values=saveManualJobCharge(current,side,body.index,body.fields);
+          }
+          const validated=validateValues(values,{...definition,required:[]});
+          if (JSON.stringify(validated)===JSON.stringify(current.values)) return current;
+          const job=save(current,validated);
+          audit(job.id,user,'update',tariff ? `Applied ${spec.title.toLowerCase()} tariffs` : `Saved ${spec.title.toLowerCase()}`);
+          return job;
+        });
+        send(200,snapshot(updated));return;
       }
       if(path==='/api/charge-assignment/options' && req.method==='GET') {
         const jobs=db.prepare("SELECT * FROM records WHERE model IN ('export_jobs','import_jobs') AND archived=0 ORDER BY number").all().map(recordFromRow);

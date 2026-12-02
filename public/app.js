@@ -15,6 +15,8 @@ import { documentChoices, renderShippingDocument } from './shipping-documents.mj
 import { renderChargeAssignment, chargeAssignmentAction } from './charge-assignment.mjs';
 import { bindCustomFilter, collectionFields, describeListFilters, normalizeListFilters, renderCustomFilter } from './list-filters.mjs';
 import { isSeaJobList, optionalJobColumns } from './job-lists.mjs';
+import { jobChargeAction, jobChargeApiPath, jobChargeControls, renderJobCharges } from './job-charges.mjs';
+import { jobChargeSides } from './job-charge-spec.mjs';
 
 const root = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
@@ -111,10 +113,11 @@ async function start() {
   await loadRoute();
 }
 function readRoute() {
-  const [moduleId, modelId, id] = location.hash.replace(/^#\/?/, '').split('/');
+  const [moduleId, modelId, id, section, side] = location.hash.replace(/^#\/?/, '').split('/');
   const module = ctx.catalog.modules.find(m => m.id === moduleId) || ctx.catalog.modules[0];
   const model = Object.hasOwn(ctx.catalog.models, modelId) ? modelId : module.defaultModel;
-  return { module, model, id: /^(new|[1-9]\d*)$/.test(id) ? id : null };
+  const chargeSide=section==='charges' && /^[1-9]\d*$/.test(id) && isSeaJobList(model) && Object.hasOwn(jobChargeSides,side) ? side : null;
+  return { module, model, id: /^(new|[1-9]\d*)$/.test(id) ? id : null, chargeSide };
 }
 function localDate(date) {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0,10);
@@ -191,14 +194,14 @@ async function loadRoute() {
   const priorHash=currentHash;
   currentHash=location.hash;
   dirty=false;
-  const {module,model,id} = readRoute();
+  const {module,model,id,chargeSide} = readRoute();
   if(model==='edi' && priorHash!==currentHash) ctx.ediReturnHash=priorHash.startsWith('#/operations/') ? priorHash : '';
   if (ctx.model !== model) Object.assign(ctx, {
     page:1, query:'', stateFilter:'', archived:false, group:'', sortField:'', sortDirection:'asc',preset:'',conditions:[],legacyFilter:null,
     selectedIds:[], collapsedGroups:[], inlineEdit:null, reportPage:1, operationPage:1, chargePreview:null,
     bankPreview:null,bankMatched:false,bankPage:1,bankMatch:null,bankImportResult:null,documentPreview:null,documentImportResult:null,adminQuery:'',view:ctx.catalog.models[model].view || 'list',calendarMode:'Week'
   });
-  Object.assign(ctx,{module,model,def:ctx.catalog.models[model],record:null,edit:false,draft:{},tab:ctx.catalog.models[model].tabs?.[0] || '',activity:[],attachments:[],error:'',loading:true});
+  Object.assign(ctx,{module,model,def:ctx.catalog.models[model],record:null,edit:false,draft:{},tab:ctx.catalog.models[model].tabs?.[0] || '',activity:[],attachments:[],error:'',loading:true,chargeSide,jobChargeDraft:null,jobChargeSheet:null});
   if (isSeaJobList(model)) ctx.optionalColumns=savedJobColumns();
   if(model==='container_movements' && ctx.pendingJob) {ctx.query=ctx.pendingJob;ctx.pendingJob=null;}
   render();
@@ -210,7 +213,10 @@ async function loadRoute() {
     else if(isBankStatementScreen(model)) result.bankScreen=await loadBankStatementScreen(ctx);
     else if(isDocumentImport(model)) result.documentImport=await loadDocumentImport(ctx);
     else if(!id && ctx.def.view==='create') result={edit:true,draft:initialDraft(),refs:await referenceData()};
-    else if (id && ctx.def.coverage !== 'menu-only' && ctx.def.view!=='report' && !(id==='new' && (ctx.def.readOnly||ctx.def.workflowOnly))) {
+    else if (chargeSide) {
+      const [sheet,refs]=await Promise.all([api(jobChargeApiPath(model,id,chargeSide)),referenceData()]);
+      result={jobChargeSheet:sheet,record:sheet.record,refs};
+    } else if (id && ctx.def.coverage !== 'menu-only' && ctx.def.view!=='report' && !(id==='new' && (ctx.def.readOnly||ctx.def.workflowOnly))) {
       if (id === 'new') result = {edit:true,draft:initialDraft(),refs:await referenceData()};
       else {
         const url = recordsPath()+'/'+id;
@@ -275,7 +281,7 @@ function jobGroupMenu() {
 function control() {
   const {def,record,edit} = ctx;
   const form = isForm();
-  const browsable = !form && !['discuss','dashboard','settings','report','wizard','directory','administration'].includes(def.view) && def.coverage !== 'menu-only';
+  const browsable = !form && !ctx.chargeSide && !['discuss','dashboard','settings','report','wizard','directory','administration'].includes(def.view) && def.coverage !== 'menu-only';
   let actions = '';
   let searchActions = '';
   const home = pathFor(ctx.module.id,ctx.model);
@@ -283,7 +289,9 @@ function control() {
   const locked = def.readOnlyStates?.includes(record?.state);
   const approvedTariff = ctx.model==='charges_tariff' && record?.state==='Approved';
   let title = h(def.title);
-  if (form) {
+  if (ctx.chargeSide && record) {
+    ({title,actions}=jobChargeControls(ctx,home,pathFor(ctx.module.id,ctx.model,record.id)));
+  } else if (form) {
     title = `<a href="${home}">${title}</a> / ${h(record?.number || 'New')}`;
     if (edit) actions = button('save',def.view==='create'?'Create':'Save','class="primary"')+button('discard',def.view==='create'?'Cancel':'Discard');
     else {
@@ -325,7 +333,7 @@ function control() {
 function render() {
   if (!ctx.user || !ctx.module) return;
   const scroll = root.querySelector('.content');
-  const key = [ctx.module.id,ctx.model,ctx.record?.id || (ctx.edit?'new':'list'),ctx.view].join('/');
+  const key = [ctx.module.id,ctx.model,ctx.record?.id || (ctx.edit?'new':'list'),ctx.chargeSide || ctx.view].join('/');
   const pos = scroll?.dataset.key===key ? [scroll.scrollLeft,scroll.scrollTop] : [0,0];
   const openColumns=scroll?.dataset.key===key ? scroll.querySelector('.optional-columns[open]') : null;
   const focusedColumn=openColumns?.querySelector('input:focus')?.dataset.field;
@@ -337,12 +345,13 @@ function render() {
   else if(ctx.model==='charge_assignment') content=renderChargeAssignment(ctx);
   else if(isBankStatementScreen(ctx.model)) content=renderBankStatementScreen(ctx);
   else if(isDocumentImport(ctx.model)) content=renderDocumentImport(ctx);
+  else if(ctx.chargeSide) content=renderJobCharges(ctx);
   else content = isForm() ? renderForm(ctx) : renderCollection(ctx);
   const workspace=root.querySelector('.workspace');
   const left=workspace?.scrollLeft || 0;
   root.innerHTML = sidebar()+`<main class="workspace" data-model="${h(ctx.model)}">${topbar()}${control()}<section class="content" data-key="${h(key)}">${content}</section></main>`;
   root.querySelector('.workspace').scrollLeft=left;
-  document.title = ctx.def.title+' · Cargo ERP';
+  document.title = (ctx.chargeSide ? jobChargeSides[ctx.chargeSide].title : ctx.def.title)+' · Cargo ERP';
   root.querySelector('.content').scrollTo(...pos);
   const columnMenu=root.querySelector('.optional-columns');
   if (openColumns && columnMenu) {
@@ -412,6 +421,15 @@ function importCsv() {
   },'Import');
 }
 async function action(name, el) {
+  if (name==='job-charge-open' && isSeaJobList(ctx.model) && ctx.record && Object.hasOwn(jobChargeSides,el.dataset.side)) {
+    location.hash=pathFor(ctx.module.id,ctx.model,ctx.record.id)+'/charges/'+el.dataset.side;
+    return;
+  }
+  if (ctx.chargeSide && ctx.jobChargeSheet && name.startsWith('job-charge-')) {
+    const saved=await jobChargeAction(name,el,ctx);
+    if(saved || name==='job-charge-discard')dirty=false;
+    return;
+  }
   if(name.startsWith('admin-'))return administrationUIAction(name,el,ctx);
   if(name.startsWith('integration-'))return integrationUIAction(name,el,ctx);
   if(name.startsWith('document-import-'))return documentImportAction(name,el,ctx);
@@ -533,10 +551,15 @@ root.addEventListener('input',event=>{
   if (event.target.dataset.action==='comm-draft') {
     communicationAction('comm-draft',event.target,ctx).catch(error=>notify(error.message));return;
   }
-  if (ctx.edit || ctx.inlineEdit) dirty=true;
+  if (ctx.edit || ctx.inlineEdit || ctx.jobChargeDraft) dirty=true;
   if (event.target.dataset.action==='form-value') formAction('form-value',event.target,ctx).catch(error=>notify(error.message));
 });
 root.addEventListener('submit',event=>{
+  if(event.target.matches('[data-job-charge-editor]')) {
+    event.preventDefault();
+    root.querySelector('[data-action="job-charge-save"]')?.click();
+    return;
+  }
   if(event.target.matches('[data-admin-search]')) {
     event.preventDefault();
     ctx.adminQuery=event.target.elements.query.value.trim();
@@ -558,7 +581,7 @@ root.addEventListener('submit',event=>{
   event.preventDefault();ctx.query=event.target.elements.query.value.trim();ctx.page=1;ctx.selectedIds=[];refresh();
 });
 window.addEventListener('hashchange',()=>{
-  if (!dirty || (!ctx.edit && !ctx.inlineEdit)) return loadRoute();
+  if (!dirty || (!ctx.edit && !ctx.inlineEdit && !ctx.jobChargeDraft)) return loadRoute();
   const destination=location.hash;
   history.replaceState(null,'',location.pathname+location.search+currentHash);
   modal('Discard unsaved changes?','<p>Your edits have not been saved.</p>',async()=>{
@@ -566,7 +589,7 @@ window.addEventListener('hashchange',()=>{
   },'Discard');
 });
 window.addEventListener('beforeunload',event=>{
-  if (dirty && (ctx.edit || ctx.inlineEdit)) {event.preventDefault();event.returnValue='';}
+  if (dirty && (ctx.edit || ctx.inlineEdit || ctx.jobChargeDraft)) {event.preventDefault();event.returnValue='';}
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenus();});
 try {

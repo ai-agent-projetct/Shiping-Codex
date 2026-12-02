@@ -4,6 +4,8 @@ import { financeSpecs, isFinancialModel, isPaymentModel, isDocumentModel, curren
 import { renderTariffTable, tariffAction } from './tariffs.mjs';
 import { renderRecordCommunication, communicationAction } from './communication.mjs';
 import { ledgerWorkflowActions,ledgerWorkflowDetail } from './accounting-workflows.mjs';
+import { isSeaJobList } from './job-lists.mjs';
+import { hasJobCharge,jobChargeSides } from './job-charge-spec.mjs';
 
 const numericFields = new Set(['Transit Time','Packs','Gross Weight','Net Weight','Volume','Volumetric Weight','Goods Value','Insurance Value','TT(In days)','Exchange Rate','Ex.Rate','Count','TEU','No of Units','Cost Rate per Unit','Sell Rate per Unit','Temperature','Ventilation','Quantity','Price','Taxes','Tax %','Unit Price','Free Days','Log Days','Weight Limit','Year of Manufacturing','Volumetric Divided Value','No of original copy','SR. No.','Amount','Debit','Credit']);
 const checkboxFields = new Set(['HAZ?','Is HAZ','Is Refrigerated','Is Oog Container','Is Vendor','Active','Is external Yard','Is Insured','Empty Job','Empty Container','Public Tracking Event','Auto Update Weight & Volume','Mark As Default','All Day','OK','Damaged','Internal Transfer','Terminal Bill','Container wise other charges']);
@@ -193,9 +195,11 @@ function smartButtons(ctx) {
   if (['export_jobs','import_jobs'].includes(ctx.model) && ctx.record && !ctx.edit) buttons.push('<button type="button" data-action="job-movements">Container Activities</button>');
   if (v['Service Job ID']) buttons.push(`<button type="button" data-action="form-related" data-model="export_jobs" data-id="${esc(v['Service Job ID'])}">${icon('f21a')} Service Job</button>`);
   if (v['Pre Booking ID']) buttons.push(`<button type="button" data-action="form-related" data-model="bookings" data-id="${esc(v['Pre Booking ID'])}">${icon('f0c5')} Pre Booking</button>`);
-  if (ctx.model==='export_jobs') {
-    for(const [label,key] of [['Revenue Charges','Sell Rate per Unit'],['Cost Charges','Cost Rate per Unit']]) buttons.push(`<button type="button" data-action="form-scroll" data-target="Charges">${icon('f0d6')}<strong>${rowsOf(ctx,'Charges').filter(row=>Number(row[key])>0).length}</strong><br>${label}</button>`);
-    buttons.push(`<button type="button" disabled title="Principal charges are not implemented">${icon('f0d6')} Principal Charges</button>`);
+  if (isSeaJobList(ctx.model)) {
+    for(const [side,spec] of Object.entries(jobChargeSides)) {
+      const count=rowsOf(ctx,'Charges').filter(row=>hasJobCharge(row,side)).length;
+      buttons.push(`<button type="button" data-action="job-charge-open" data-side="${side}" ${!ctx.record || ctx.edit?'disabled':''}>${icon('f0d6')}<strong>${count}</strong><br>${spec.title}s</button>`);
+    }
   }
   if (ctx.model==='maintenance' && ctx.record && !ctx.edit) buttons.push(`<button type="button" data-action="maintenance-repair">${icon('f0ad')} Create Repair Request</button>`);
   if (ctx.model==='maintenance' && ctx.edit) buttons.push('<button type="button" data-action="maintenance-checklist">Load inspection checklist</button>');
